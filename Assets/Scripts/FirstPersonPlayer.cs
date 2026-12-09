@@ -13,6 +13,7 @@ public class FirstPersonPlayer : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        // The whole music room (props, clues, door, HUD) is built at runtime by MusicRoom.
         gameObject.AddComponent<MusicRoom>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

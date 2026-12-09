@@ -35,6 +35,22 @@ public sealed class RoomAudio : MonoBehaviour
     // Quieter room tone while the microphone listens, so the game doesn't hear itself.
     public void Duck(bool down) => ambience.volume = down ? .05f : .35f;
 
+    // The song's opening notes as plain sine tones in C, for the music box and the "hear melody" key.
+    public static AudioClip Melody(SongData song, int count)
+    {
+        int total = 0;
+        for (int n = 0; n < count; n++) total += Mathf.RoundToInt(Rate * song.Seconds(n));
+        var data = new float[total]; int start = 0;
+        for (int n = 0; n < count; n++) {
+            int length = Mathf.RoundToInt(Rate * song.Seconds(n));
+            float hz = 261.63f * Mathf.Pow(2, song.notes[n] / 12f);
+            for (int i = 0; i < length * .88f; i++)
+                data[start + i] = .18f * Mathf.Sin(2 * Mathf.PI * hz * i / Rate) * Mathf.Min(1, i / 100f) * Mathf.Exp(-3f * i / length);
+            start += length;
+        }
+        return Make("Melody", data);
+    }
+
     // A run of short notes, each sliding from one frequency into the next.
     static AudioClip Tones(string name, float noteSeconds, float volume, params float[] hz)
     {
