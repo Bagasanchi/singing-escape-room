@@ -15,6 +15,19 @@ public static class MusicRoomBuild
         foreach(string g in new[]{"","Alphabet song","Baa Baa Black Sheep","little star","twinkle"})
             if(tune.IsCorrectGuess(g)) throw new Exception("Accepted wrong guess: "+g);
         if(!tune.IsNearMiss("The Alphabet Song")) throw new Exception("Near miss not recognised");
+        // A short blip must not set the key, and singing an octave lower still counts.
+        var low=new SingingLock(tune,false);
+        low.Hear(500,low.LeadIn+.01f);
+        float at=low.LeadIn;
+        for(int n=0;n<low.Target;n++) {
+            float hz=98*Mathf.Pow(2,tune.notes[n]/12f);
+            float[] wave=new float[1024];
+            for(int i=0;i<wave.Length;i++) wave[i]=.3f*Mathf.Sin(i*2*Mathf.PI*hz/22050);
+            float input=SingingLock.Detect(wave,22050);
+            for(int j=1;j<=10;j++) low.Hear(input,at+j*.022f);
+            at+=tune.Seconds(n); low.Advance(at+.001f);
+        }
+        if(low.Hits!=low.Target) throw new Exception("Low voice scored "+low.Hits+" of "+low.Target);
         foreach(bool full in new[]{false,true}) {
             var game=new SingingLock(tune,full);
             float time=game.LeadIn;

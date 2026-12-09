@@ -14,7 +14,7 @@ public sealed class MelodyStaff
     float changed;
     public void Reset() { page=0; changed=-1; }
 
-    public void Draw(float w,float h,SingingLock song)
+    public void Draw(float w,float h,SingingLock song,float level=0)
     {
         if(label==null) label=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
         int phrase=song.Song.phraseLength, current=song.Count, nextPage=current/phrase;
@@ -43,6 +43,11 @@ public sealed class MelodyStaff
             if(k==target) Fill(x+1,top+48,keyWidth-1,3,Active);
         }
         for(int k=0;k<7;k++) if(k!=2 && k!=6) Fill(left+(k+1)*keyWidth-10,top,20,29,Ink);
+        // Microphone level, so a silent or muted mic is obvious straight away.
+        Text(452,140,100,16,"Mic",12,Ink);
+        Fill(462,158,80,10,Ink); Fill(463,159,78,8,Color.white);
+        Fill(463,159,78*Mathf.Clamp01(level),8,level>.9f?Active:Done);
+        Text(452,170,100,16,song.Level+(song.Keyed?"":"   •   key not set"),11,Ink);
         Text(12,194,546,27,song.Guidance,17,Ink,true);
         Fill(80,225,410,3,new Color(.83f,.81f,.77f));
         Fill(80,225,410*song.Progress,3,Active);
