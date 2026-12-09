@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 public sealed class MusicRoom : MonoBehaviour
 {
     SongData tune;
+    Difficulty difficulty;
+    float level;
     readonly GameObject[] seals = new GameObject[3];
     readonly bool[] found = new bool[3];
     readonly Color brass = new Color(.93f,.65f,.22f);
@@ -28,6 +30,7 @@ public sealed class MusicRoom : MonoBehaviour
     void Start()
     {
         tune=SongData.Load();
+        difficulty=(Difficulty)Mathf.Clamp(PlayerPrefs.GetInt("difficulty",(int)Difficulty.Normal),0,2);
         walker=GetComponent<FirstPersonPlayer>(); eye=walker.playerCamera.GetComponent<Camera>();
         speaker=gameObject.AddComponent<AudioSource>();
         var teal=new Color(.10f,.25f,.28f);
@@ -66,6 +69,8 @@ public sealed class MusicRoom : MonoBehaviour
             if(transform.position.z>3.35f) { StopListening(); speaker.Stop(); escaped=true; walker.enabled=false; Cursor.lockState=CursorLockMode.None; Cursor.visible=true; return; }
         }
         prompt="";
+        // Stand still while singing or typing, so the performance has your full attention.
+        walker.enabled=song==null && !guessing;
         if(preview||guessing)return;
         if(song!=null) {
             if(keys.escapeKey.wasPressedThisFrame) StopListening();
@@ -94,8 +99,11 @@ public sealed class MusicRoom : MonoBehaviour
         }
         else if(atDoor) {
             if(open)full=true;
-            prompt="E   Sing     P   Hear melody"+(open?"":"     Tab   Change length");
+            prompt="E   Sing     P   Hear melody"+(open?"":"     Tab   Change length")
+                +"\nM   Mic: "+MicLabel()+"     Q   Difficulty: "+difficulty;
             if(!open && keys.tabKey.wasPressedThisFrame) full=!full;
+            if(keys.mKey.wasPressedThisFrame) NextMic();
+            if(keys.qKey.wasPressedThisFrame) { difficulty=(Difficulty)(((int)difficulty+1)%3); PlayerPrefs.SetInt("difficulty",(int)difficulty); }
             if(keys.pKey.wasPressedThisFrame)StartCoroutine(Preview(full?tune.NoteCount:tune.shortVersionNotes));
             else if(keys.eKey.wasPressedThisFrame)Begin();
         }
@@ -146,10 +154,10 @@ public sealed class MusicRoom : MonoBehaviour
     {
         try {
             if(Microphone.devices.Length==0) { Say("No microphone found. Connect one and press E again."); return; }
-            device=Microphone.devices[0]; mic=Microphone.Start(device,true,2,22050);
+            device=ChosenMic(); mic=Microphone.Start(device,true,2,22050);
             if(!mic) { Say("Microphone unavailable. Check microphone access and retry."); return; }
             mono=new float[Mathf.NextPowerOfTwo(mic.frequency/32)]; raw=new float[mono.Length*mic.channels];
-            staff.Reset(); song=new SingingLock(tune,full); performanceStart=started=Time.unscaledTime; lastPosition=-1;
+            staff.Reset(); level=0; song=new SingingLock(tune,full,difficulty); performanceStart=started=Time.unscaledTime; lastPosition=-1;
         } catch(System.Exception) { StopListening(); Say("Microphone unavailable. Check input permissions and retry."); }
     }
     void Sample()
@@ -163,7 +171,11 @@ public sealed class MusicRoom : MonoBehaviour
         if(lastPosition<0 && pos<mono.Length)return;
         lastPosition=pos; started=now;
         if(!mic.GetData(raw,(pos-mono.Length+mic.samples)%mic.samples)) { StopListening(); Say("Could not read microphone. Try again."); return; }
-        for(int i=0;i<mono.Length;i++) mono[i]=raw[i*mic.channels];
+        double sum=0;
+        for(int i=0;i<mono.Length;i++) { mono[i]=raw[i*mic.channels]; sum+=mono[i]*mono[i]; }
+        // Show loudness on a decibel scale: -60 dB reads empty, 0 dB full.
+        float db=10*Mathf.Log10((float)(sum/mono.Length)+1e-10f);
+        level=Mathf.Max(Mathf.Clamp01((db+60)/60),level*.85f);
         song.Hear(SingingLock.Detect(mono,mic.frequency),now-performanceStart);
     }
     void FinishPerformance() {
@@ -175,6 +187,23 @@ public sealed class MusicRoom : MonoBehaviour
         open=true; encore=full;
         Say(score+(encore?"   Golden Star earned!":"   Door unlocked!")+" Walk through the doorway.");
     }
+    string ChosenMic()
+    {
+        string saved=PlayerPrefs.GetString("microphone","");
+        return System.Array.IndexOf(Microphone.devices,saved)>=0 ? saved : Microphone.devices[0];
+    }
+    void NextMic()
+    {
+        var all=Microphone.devices; if(all.Length==0) return;
+        int i=(System.Array.IndexOf(all,ChosenMic())+1)%all.Length;
+        PlayerPrefs.SetString("microphone",all[i]);
+    }
+    string MicLabel()
+    {
+        if(Microphone.devices.Length==0) return "none found";
+        string name=ChosenMic();
+        return (name.Length>26?name.Substring(0,25)+"…":name)+(Microphone.devices.Length>1?"":" (only one)");
+    }
     void StopListening() { if(mic) { Microphone.End(device); Destroy(mic); } mic=null; song=null; }
     void OnDisable() { StopListening(); }
     void OnGUI()
@@ -183,11 +212,11 @@ public sealed class MusicRoom : MonoBehaviour
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
         float w=Screen.width/scale,h=Screen.height/scale;
         if(escaped) { GUI.Box(new Rect(w/2-190,h/2-50,380,100),"ROOM CLEARED\n\n"+(encore?"Golden Star  •  Full verse":"Silver Star  •  Opening phrase")+"\n\nR   Play again"); return; }
-        GUI.Box(new Rect(14,14,310,64),"THE MUSIC ROOM    •    "+cluesFound+"/3 clues\n"+(open?"Exit through the singing door":guessed?"Sing at the door   •   "+(full?"Full verse":"Opening phrase"):cluesFound<3?"Find the three brass objects":"Name the song at the door")+"\nWASD   Walk      Mouse   Look");
+        GUI.Box(new Rect(14,14,310,64),"THE MUSIC ROOM    •    "+cluesFound+"/3 clues\n"+(open?"Exit through the singing door":guessed?"Sing at the door   •   "+(full?"Full verse":"Opening phrase"):cluesFound<3?"Find the three brass objects":"Name the song at the door")+"\nWASD   Walk      Mouse   Look      "+difficulty);
         if(guessing) { DrawGuess(w,h); if(Time.unscaledTime<messageUntil)GUI.Box(new Rect(w/2-315,h-132,630,50),message); return; }
         GUI.Label(new Rect(w/2-3,h/2-10,18,20),"+");
         if(song!=null) {
-            staff.Draw(w,h,song);
+            staff.Draw(w,h,song,level);
             return;
         }
         string text=

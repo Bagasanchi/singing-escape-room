@@ -1,23 +1,32 @@
 using System;
 using UnityEngine;
 
-// Each note has a fixed time slot. The first voiced pitch sets the singer's key.
+public enum Difficulty { Easy, Normal, Hard }
+
+// Each note has a fixed time slot. The first steady pitch sets the singer's key,
+// and notes count in any octave, so a low or high voice is never marked wrong.
 public sealed class SingingLock
 {
+    const float KeyLockSeconds = .06f, MatchSeconds = .08f;
+    public readonly Difficulty Level;
+    // Semitones of leeway, and share of notes needed to pass.
+    public float Tolerance => Level == Difficulty.Easy ? 1.5f : Level == Difficulty.Hard ? .6f : 1f;
+    public float PassShare => Level == Difficulty.Easy ? .6f : Level == Difficulty.Hard ? .8f : .7f;
     public readonly SongData Song;
     public float Beat => Song.beatSeconds;
     public float LeadIn => 4 * Beat;
     public int Count { get; private set; }
     public int Target { get; }
     public int Hits { get; private set; }
-    public int Required => Mathf.CeilToInt(Target * .70f);
+    public int Required => Mathf.CeilToInt(Target * PassShare);
     public readonly bool[] Matched;
     public float Progress { get; private set; }
     public string Guidance { get; private set; }
-    float start, end, lastHeard = -1, credit, tonic;
-    bool keyed;
-    public SingingLock(SongData song, bool full) {
-        Song = song;
+    float start, end, lastHeard = -1, credit, tonic, candidate, candidateTime;
+    bool keyed, hasCandidate;
+    public bool Keyed => keyed;
+    public SingingLock(SongData song, bool full, Difficulty level = Difficulty.Normal) {
+        Song = song; Level = level;
         Target = full ? song.NoteCount : song.shortVersionNotes;
         Matched = new bool[Target];
         start = LeadIn; end = start + Song.Seconds(0);
@@ -38,13 +47,24 @@ public sealed class SingingLock
         if (Count >= Target || time < start || Matched[Count]) return;
         if (hz <= 0) { Guidance = "Sing the highlighted note"; return; }
         float pitch = 12*Mathf.Log(hz/440f,2);
-        if (!keyed) { tonic = pitch - Song.notes[Count]; keyed = true; }
-        float error = pitch - tonic - Song.notes[Count];
-        if (Mathf.Abs(error) > 1f) { Guidance = error < 0 ? "Sing higher" : "Sing lower"; return; }
+        if (!keyed) {
+            // Wait for a steady pitch so a cough or a crackle can't set the key.
+            float implied = pitch - Song.notes[Count];
+            if (hasCandidate && Mathf.Abs(Fold(implied - candidate)) < .5f) candidateTime += dt;
+            else { candidate = implied; candidateTime = dt; hasCandidate = true; }
+            if (candidateTime < KeyLockSeconds) { Guidance = "Hold the note"; return; }
+            tonic = candidate; keyed = true;
+            credit = candidateTime - dt;
+        }
+        float error = Fold(pitch - tonic - Song.notes[Count]);
+        if (Mathf.Abs(error) > Tolerance) { Guidance = error < 0 ? "Sing higher" : "Sing lower"; return; }
         credit += dt;
         Guidance = "On pitch";
-        if (credit >= .08f) { Matched[Count] = true; Hits++; Guidance = "Matched"; }
+        if (credit >= MatchSeconds) { Matched[Count] = true; Hits++; Guidance = "Matched"; }
     }
+
+    // Wraps a pitch difference into -6..6 semitones, so octaves don't matter.
+    static float Fold(float semitones) => semitones - 12 * Mathf.Round(semitones / 12);
 
     public static float Detect(float[] samples, int rate)
     {
