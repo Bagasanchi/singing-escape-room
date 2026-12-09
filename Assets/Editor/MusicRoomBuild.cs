@@ -56,7 +56,7 @@ public static class MusicRoomBuild
             if(silent.Count!=silent.Target || silent.Hits!=0) throw new Exception("Silent performance did not finish");
         }
         string output=Environment.GetEnvironmentVariable("MUSIC_ROOM_BUILD") ?? "Builds/Windows/Singing Escape Room.exe";
-        var report=BuildPipeline.BuildPlayer(new[]{"Assets/Scenes/SampleScene.unity"},output,BuildTarget.StandaloneWindows64,BuildOptions.None);
+        var report=BuildPipeline.BuildPlayer(new[]{"Assets/Scenes/EscapeRoom.unity"},output,BuildTarget.StandaloneWindows64,BuildOptions.None);
         if(report.summary.result!=BuildResult.Succeeded) throw new Exception(report.summary.result.ToString());
     }
 }
