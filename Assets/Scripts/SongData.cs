@@ -15,6 +15,8 @@ public sealed class SongData : ScriptableObject
 
     [Tooltip("One clue per brass object: star, star chart, music box.")]
     [TextArea(2, 4)] public string[] clues = new string[3];
+    [Tooltip("Extra hints bought with the H key, from vague to nearly the answer. Each one costs time.")]
+    [TextArea(2, 4)] public string[] extraHints = new string[0];
     [Tooltip("How many opening notes the music box plays.")]
     public int teaserNotes = 4;
 
@@ -87,6 +89,10 @@ public sealed class SongData : ScriptableObject
             "A brass star, warm from the lamp. Engraved on the back, half worn away: \"...how I wonder what you are.\"",
             "An astronomer's sketch: a diamond hung up above the world so high. In the margin one word is written twice, the second time smaller, like an echo.",
             "The music box clicks, plays four notes and jams. Scratched under the lid: \"Mozart wrote twelve variations on me.\"" };
+        s.extraHints = new[] {
+            "It's a lullaby, the kind sung to small children at bedtime.",
+            "The tune is the same as the Alphabet Song. The words are about something you see at night.",
+            "The first line goes: \"_______, _______, little star.\"" };
         s.teaserNotes = 4;
         s.notes = new[] {
             0,0,7,7,9,9,7, 5,5,4,4,2,2,0,

@@ -26,6 +26,10 @@ MonoBehaviour:
   - 'A brass star, warm from the lamp. Engraved on the back, half worn away: "...how I wonder what you are."'
   - 'An astronomer''s sketch: a diamond hung up above the world so high. In the margin one word is written twice, the second time smaller, like an echo.'
   - 'The music box clicks, plays four notes and jams. Scratched under the lid: "Mozart wrote twelve variations on me."'
+  extraHints:
+  - It's a lullaby, the kind sung to small children at bedtime.
+  - The tune is the same as the Alphabet Song. The words are about something you see at night.
+  - 'The first line goes: "_______, _______, little star."'
   teaserNotes: 4
   notes:
   - 0
