@@ -1,0 +1,90 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="GameUI.uss" />
+  <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+
+    <ui:VisualElement name="hud" class="hud card" picking-mode="Ignore">
+      <ui:Label name="roomName" class="hud-room" picking-mode="Ignore" />
+      <ui:Label name="goal" class="hud-goal" picking-mode="Ignore" />
+      <ui:VisualElement class="hud-row" picking-mode="Ignore">
+        <ui:Label name="clueCount" class="hud-chip" picking-mode="Ignore" />
+        <ui:Label name="timer" class="hud-chip" picking-mode="Ignore" />
+        <ui:Label name="difficultyChip" class="hud-chip" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:Label name="keys" class="hud-keys" picking-mode="Ignore" />
+    </ui:VisualElement>
+
+    <ui:Label name="bigClock" class="big-clock hidden" picking-mode="Ignore" />
+    <ui:Label name="fps" class="fps hidden" picking-mode="Ignore" />
+    <ui:Label name="crosshair" text="+" class="crosshair" picking-mode="Ignore" />
+
+    <ui:VisualElement class="bottom" picking-mode="Ignore">
+      <ui:Label name="message" class="message card hidden" picking-mode="Ignore" />
+      <ui:Label name="prompt" class="prompt card hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="entry" class="modal hidden">
+      <ui:VisualElement class="dialog card">
+        <ui:Label name="entryTitle" class="dialog-title" />
+        <ui:TextField name="entryField" class="entry-field" />
+        <ui:Label name="entryNote" class="dialog-note" />
+        <ui:VisualElement class="button-row">
+          <ui:Button name="entryCancel" text="Back (Esc)" class="game-button quiet" />
+          <ui:Button name="entryConfirm" text="Confirm (Enter)" class="game-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="end" class="modal hidden">
+      <ui:VisualElement class="dialog card">
+        <ui:Label name="endTitle" class="dialog-title big" />
+        <ui:Label name="endStars" class="end-stars" />
+        <ui:Label name="endDetail" class="dialog-note" />
+        <ui:VisualElement class="button-row">
+          <ui:Button name="endTitleScreen" text="Title (T)" class="game-button quiet" />
+          <ui:Button name="endRetry" text="Play again (R)" class="game-button quiet" />
+          <ui:Button name="endNext" text="Next room (N)" class="game-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="pause" class="modal hidden">
+      <ui:VisualElement class="dialog card">
+        <ui:Label text="Paused" class="dialog-title big" />
+        <ui:Slider name="pauseVolume" label="Volume" low-value="0" high-value="1" class="setting" />
+        <ui:VisualElement class="button-row">
+          <ui:Button name="pauseTitle" text="Quit to title" class="game-button quiet" />
+          <ui:Button name="pauseRestart" text="Restart room" class="game-button quiet" />
+          <ui:Button name="pauseResume" text="Resume (Esc)" class="game-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="title" class="title-screen hidden">
+      <ui:VisualElement class="title-column">
+        <ui:Label text="SINGING ESCAPE ROOM" class="game-title" />
+        <ui:Label text="Find the clues. Name the song. Sing your way out." class="game-tagline" />
+        <ui:VisualElement name="roomList" class="room-list" />
+        <ui:VisualElement class="card settings">
+          <ui:VisualElement class="setting-row">
+            <ui:Label text="Difficulty" class="setting-label" />
+            <ui:Button name="titleDifficulty" class="game-button quiet setting-value" />
+          </ui:VisualElement>
+          <ui:VisualElement class="setting-row">
+            <ui:Label text="Microphone" class="setting-label" />
+            <ui:Button name="titleMic" class="game-button quiet setting-value" />
+          </ui:VisualElement>
+          <ui:VisualElement class="setting-row">
+            <ui:Label text="Mic check" class="setting-label" />
+            <ui:VisualElement class="meter">
+              <ui:VisualElement name="titleMeterFill" class="meter-fill" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:Label name="titleMicNote" class="setting-note" />
+          <ui:Slider name="titleVolume" label="Volume" low-value="0" high-value="1" class="setting" />
+        </ui:VisualElement>
+        <ui:Button name="titleStart" class="game-button start-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+  </ui:VisualElement>
+</ui:UXML>

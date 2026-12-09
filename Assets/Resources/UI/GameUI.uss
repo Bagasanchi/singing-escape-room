@@ -1,0 +1,278 @@
+.screen {
+    flex-grow: 1;
+    color: rgb(244, 233, 210);
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background-color: rgba(22, 17, 12, 0.86);
+    border-width: 2px;
+    border-color: rgb(196, 140, 50);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+/* Status card, top left */
+.hud {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    max-width: 420px;
+}
+.hud-room {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(240, 180, 80);
+    letter-spacing: 2px;
+}
+.hud-goal {
+    font-size: 16px;
+    margin-top: 2px;
+    white-space: normal;
+}
+.hud-row {
+    flex-direction: row;
+    margin-top: 6px;
+}
+.hud-chip {
+    font-size: 13px;
+    background-color: rgba(196, 140, 50, 0.22);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-right: 6px;
+}
+.hud-keys {
+    font-size: 12px;
+    margin-top: 6px;
+    color: rgb(190, 178, 155);
+}
+
+.big-clock {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 2px 14px;
+    border-radius: 8px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(255, 90, 70);
+}
+.big-clock.urgent {
+    color: rgb(255, 230, 220);
+    background-color: rgba(160, 30, 20, 0.6);
+}
+
+.fps {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 12px;
+    color: rgb(200, 255, 200);
+}
+
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Messages and key prompts, bottom centre */
+.bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    align-items: center;
+}
+.message {
+    max-width: 760px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+.prompt {
+    -unity-text-align: middle-center;
+    white-space: normal;
+    font-size: 15px;
+    color: rgb(240, 200, 120);
+}
+
+/* Centered dialogs */
+.modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+.dialog {
+    width: 560px;
+    max-width: 92%;
+    padding: 22px 26px;
+    align-items: stretch;
+}
+.dialog-title {
+    font-size: 20px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 12px;
+}
+.dialog-title.big {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(240, 180, 80);
+    letter-spacing: 3px;
+}
+.dialog-note {
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: rgb(220, 205, 180);
+}
+.end-stars {
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 205, 90);
+}
+.entry-field {
+    font-size: 20px;
+}
+.entry-field > #unity-text-input {
+    background-color: rgb(250, 244, 230);
+    color: rgb(30, 24, 18);
+    border-color: rgb(196, 140, 50);
+    border-width: 2px;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+.button-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.game-button {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(30, 22, 12);
+    background-color: rgb(230, 170, 70);
+    border-width: 0;
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin: 0 5px;
+}
+.game-button:hover {
+    background-color: rgb(250, 200, 100);
+}
+.game-button:active {
+    background-color: rgb(200, 140, 50);
+}
+.game-button.quiet {
+    color: rgb(244, 233, 210);
+    background-color: rgba(196, 140, 50, 0.25);
+}
+.game-button.quiet:hover {
+    background-color: rgba(196, 140, 50, 0.45);
+}
+
+.setting {
+    margin-top: 10px;
+}
+.setting > Label {
+    color: rgb(244, 233, 210);
+    min-width: 110px;
+}
+
+/* Title screen */
+.title-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(12, 10, 18, 0.93);
+    align-items: center;
+    justify-content: center;
+}
+.title-column {
+    width: 620px;
+    max-width: 94%;
+    align-items: stretch;
+}
+.game-title {
+    font-size: 46px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(240, 180, 80);
+    letter-spacing: 4px;
+}
+.game-tagline {
+    -unity-text-align: middle-center;
+    margin-bottom: 18px;
+    color: rgb(210, 198, 175);
+}
+.room-list {
+    margin-bottom: 14px;
+}
+.room-button {
+    flex-direction: row;
+    justify-content: space-between;
+    -unity-text-align: middle-left;
+    margin: 4px 0;
+    padding: 10px 16px;
+}
+.room-button.selected {
+    border-width: 3px;
+    border-color: rgb(255, 235, 190);
+}
+.settings {
+    margin-bottom: 14px;
+}
+.setting-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+}
+.setting-label {
+    min-width: 110px;
+}
+.setting-value {
+    flex-grow: 1;
+    margin: 0;
+}
+.setting-note {
+    font-size: 12px;
+    color: rgb(190, 178, 155);
+    margin-top: 4px;
+    white-space: normal;
+}
+.meter {
+    flex-grow: 1;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    overflow: hidden;
+}
+.meter-fill {
+    height: 100%;
+    width: 0;
+    background-color: rgb(90, 200, 120);
+}
+.start-button {
+    font-size: 22px;
+    padding: 12px;
+    margin: 0;
+}
