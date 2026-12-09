@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: RowYourBoat
+  m_EditorClassIdentifier: 
+  title: 'Row, Row, Row Your Boat'
+  acceptedAnswers:
+  - 'Row Row Row'
+  - 'Row Your Boat'
+  nearMissAnswers:
+  - 'Michael'
+  - 'Ashore'
+  - 'Sailor'
+  - 'Sea'
+  nearMissReply: 'Wrong boat song. This one drifts gently down a stream, and it''s sung as a round.'
+  clues:
+  - 'A brass-trimmed oar lies across the table. Carved along the handle: "...life is but a dream."'
+  - 'A river map pinned to the wall. The same cheerful word is pencilled four times along the current. Three locks are marked with their depths: Mill lock 7 ft, Bridge lock 4 ft, Ferry lock 8 ft. An arrow shows the stream runs from the Ferry, past the Mill, to the Bridge.'
+  - 'You wind the little boat. It rocks on its stand and plays five slow notes. Stamped under the keel: "Gently!"'
+  extraHints:
+  - 'It''s a round: groups sing the same tune, each starting one line after the last.'
+  - 'It''s a children''s song about a small boat drifting down a stream.'
+  - 'The first line goes: "___, ___, ___ your boat."'
+  teaserClue: 2
+  teaserNotes: 5
+  lockedClue: 2
+  lockCode: '874'
+  lockedText: 'A little brass rowing boat sits in a locked cage with three number dials. A tag reads: "Depths, in the order the water flows."'
+  notes:
+  - 0
+  - 0
+  - 0
+  - 2
+  - 4
+  - 4
+  - 2
+  - 4
+  - 5
+  - 7
+  - 12
+  - 12
+  - 12
+  - 7
+  - 7
+  - 7
+  - 4
+  - 4
+  - 4
+  - 0
+  - 0
+  - 0
+  - 7
+  - 5
+  - 4
+  - 2
+  - 0
+  beats:
+  - 3
+  - 3
+  - 2
+  - 1
+  - 3
+  - 2
+  - 1
+  - 2
+  - 1
+  - 6
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 2
+  - 1
+  - 6
+  beatSeconds: 0.3
+  phraseLength: 5
+  phraseStarts:
+  - 0
+  - 5
+  - 10
+  - 22
+  shortVersionNotes: 10

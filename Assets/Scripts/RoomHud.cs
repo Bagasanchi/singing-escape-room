@@ -5,9 +5,9 @@ public static class RoomHud
 {
     static GUIStyle countdown;
 
-    public static void Status(int found, int total, string goal, string time, bool hintsOn, Difficulty difficulty)
+    public static void Status(string roomName, int found, int total, string goal, string time, bool hintsOn, Difficulty difficulty)
     {
-        GUI.Box(new Rect(14,14,330,82), "THE MUSIC ROOM    •    " + found + "/" + total + " clues\n" + goal
+        GUI.Box(new Rect(14,14,330,82), roomName.ToUpperInvariant() + "    •    " + found + "/" + total + " clues\n" + goal
             + "\nTime  " + time + (hintsOn ? "      H   Hint (-" + RunClock.HintCost + "s)" : "")
             + "\nWASD   Walk      Mouse   Look      " + difficulty);
     }
@@ -32,11 +32,12 @@ public static class RoomHud
     public static void Prompt(float w, float h, string text) { if (text.Length > 0) GUI.Box(new Rect(w/2-255,h-72,510,52), text); }
     public static void Message(float w, float h, string text) { GUI.Box(new Rect(w/2-315,h-132,630,50), text); }
 
-    public static void Cleared(float w, float h, bool golden, string timeLeft, int hints, int wrongGuesses, Difficulty difficulty)
+    public static void Cleared(float w, float h, string roomName, bool golden, string timeLeft, int hints, int wrongGuesses, Difficulty difficulty, bool newBest, bool hasNext)
     {
-        GUI.Box(new Rect(w/2-200,h/2-80,400,160), "ROOM CLEARED\n\n" + (golden ? "Golden Star  •  Full verse" : "Silver Star  •  Opening phrase")
+        GUI.Box(new Rect(w/2-200,h/2-90,400,180), roomName.ToUpperInvariant() + " CLEARED\n\n" + (golden ? "Golden Star  •  Full verse" : "Silver Star  •  Opening phrase")
             + "\n\nTime left  " + timeLeft + "     Hints  " + hints + "     Wrong guesses  " + wrongGuesses
-            + "\nDifficulty  " + difficulty + "\n\nR   Play again");
+            + "\nDifficulty  " + difficulty + (newBest ? "     •     New best!" : "")
+            + "\n\n" + (hasNext ? "N   Next room      " : "") + "R   Play again");
     }
 
     public static void OutOfTime(float w, float h, bool guessed, int found, int total)

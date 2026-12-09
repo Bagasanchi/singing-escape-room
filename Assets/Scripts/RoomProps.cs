@@ -71,13 +71,18 @@ public static class RoomProps
         return root.gameObject;
     }
 
-    // Clue 3: a brass music box with a crank, on its own side table.
-    public static GameObject MusicBox(Vector3 position)
+    static void SideTable(Vector3 position)
     {
         var table = Root("Side table", position, 0);
         Part(table, PrimitiveType.Cube, new Vector3(0,.5f,0), new Vector3(.7f,.05f,.55f), Wood);
         for (int x = -1; x <= 1; x += 2) for (int z = -1; z <= 1; z += 2)
             Part(table, PrimitiveType.Cube, new Vector3(x*.3f,.24f,z*.22f), new Vector3(.05f,.48f,.05f), DarkWood);
+    }
+
+    // Clue 3: a brass music box with a crank, on its own side table.
+    public static GameObject MusicBox(Vector3 position)
+    {
+        SideTable(position);
         var root = Root("Music box", position + new Vector3(0,.525f,0), -20);
         Part(root, PrimitiveType.Cube, new Vector3(0,.1f,0), new Vector3(.42f,.2f,.3f), Brass);
         Part(root, PrimitiveType.Cube, new Vector3(0,.215f,-.02f), new Vector3(.44f,.03f,.32f), Wood);
@@ -132,5 +137,85 @@ public static class RoomProps
             glow.type = LightType.Point; glow.range = 2.2f; glow.intensity = .8f; glow.color = new Color(1,.7f,.35f);
             glow.gameObject.AddComponent<Flicker>();
         }
+    }
+
+    // ---- The Boathouse ----
+    static readonly Color Plank = new Color(.55f,.45f,.33f), Water = new Color(.20f,.42f,.62f), Red = new Color(.75f,.16f,.14f),
+        White = new Color(.92f,.92f,.88f), Rope = new Color(.70f,.60f,.42f);
+
+    // Clue 1: an oar with brass bands, lying across the table.
+    public static GameObject Oar(Vector3 position)
+    {
+        var root = Root("Oar", position, 15);
+        Part(root, PrimitiveType.Cylinder, new Vector3(-.15f,.03f,0), new Vector3(.035f,.55f,.035f), Plank, new Vector3(0,0,90));
+        Part(root, PrimitiveType.Cube, new Vector3(.55f,.03f,0), new Vector3(.4f,.015f,.13f), Plank);
+        foreach (float x in new[]{-.6f,-.35f,.3f})
+            Part(root, PrimitiveType.Cylinder, new Vector3(x,.03f,0), new Vector3(.045f,.02f,.045f), Brass, new Vector3(0,0,90));
+        return root.gameObject;
+    }
+
+    // Clue 2: a river map in a brass frame on the left wall, with three lock markers.
+    public static GameObject RiverMap(Vector3 position)
+    {
+        var root = Root("River map", position, -90);
+        Part(root, PrimitiveType.Cube, Vector3.zero, new Vector3(.7f,.5f,.05f), Brass);
+        Part(root, PrimitiveType.Cube, new Vector3(0,0,-.03f), new Vector3(.62f,.42f,.02f), Paper, default, false);
+        for (int i = 0; i < 6; i++)
+            Part(root, PrimitiveType.Cube, new Vector3(-.25f+i*.1f, .1f*Mathf.Sin(i*1.3f), -.045f), new Vector3(.12f,.03f,.01f), Water, new Vector3(0,0,25*Mathf.Cos(i*1.3f)), false);
+        foreach (float x in new[]{-.22f,.02f,.22f})
+            Part(root, PrimitiveType.Cube, new Vector3(x,.1f*Mathf.Sin((x+.25f)*13f)+.06f,-.05f), new Vector3(.03f,.03f,.01f), Red, default, false);
+        return root.gameObject;
+    }
+
+    // Clue 3: a toy rowing boat in a brass cage, on its own side table.
+    public static GameObject ToyBoat(Vector3 position)
+    {
+        SideTable(position);
+        var root = Root("Toy boat", position + new Vector3(0,.525f,0), 20);
+        Part(root, PrimitiveType.Cube, new Vector3(0,.01f,0), new Vector3(.46f,.02f,.3f), Brass);
+        for (int x = -1; x <= 1; x += 2) for (int z = -1; z <= 1; z += 2)
+            Part(root, PrimitiveType.Cube, new Vector3(x*.21f,.15f,z*.13f), new Vector3(.015f,.28f,.015f), Brass);
+        Part(root, PrimitiveType.Cube, new Vector3(0,.29f,0), new Vector3(.46f,.02f,.3f), Brass);
+        Part(root, PrimitiveType.Sphere, new Vector3(0,.08f,0), new Vector3(.3f,.08f,.12f), Red, default, false);
+        Part(root, PrimitiveType.Cube, new Vector3(0,.11f,0), new Vector3(.26f,.02f,.09f), Plank, default, false);
+        return root.gameObject;
+    }
+
+    public static void BoathouseDecor()
+    {
+        var rug = Root("Mat", new Vector3(0,0,.4f));
+        Part(rug, PrimitiveType.Cube, new Vector3(0,.006f,0), new Vector3(3,.01f,2), new Color(.30f,.36f,.30f), default, false);
+
+        // A life ring on the right wall, red and white.
+        var ring = Root("Life ring", new Vector3(3.97f,1.6f,.8f), 90);
+        for (int i = 0; i < 12; i++) {
+            float a = i * 30;
+            var piece = Part(ring, PrimitiveType.Cube, Vector3.zero, new Vector3(.17f,.08f,.08f), i % 3 == 0 ? Red : White, new Vector3(0,0,a+90), false);
+            piece.transform.localPosition = Quaternion.Euler(0,0,a) * new Vector3(.25f,0,0);
+        }
+
+        // Rope coils and crates in the corners.
+        for (int i = 0; i < 3; i++)
+            Part(Root("Rope coil", new Vector3(-3.3f,0,2.3f)), PrimitiveType.Cylinder, new Vector3(0,.03f+i*.05f,0), new Vector3(.6f-i*.1f,.025f,.6f-i*.1f), Rope, default, false);
+        var crates = Root("Crates", new Vector3(3.3f,0,2.2f));
+        Part(crates, PrimitiveType.Cube, new Vector3(0,.3f,0), new Vector3(.6f,.6f,.6f), Plank);
+        Part(crates, PrimitiveType.Cube, new Vector3(-.05f,.8f,.05f), new Vector3(.4f,.4f,.4f), DarkWood, new Vector3(0,20,0));
+
+        // Plank seams along the walls.
+        for (int i = 0; i < 6; i++) {
+            float y = .4f + i * .45f;
+            Part(null, PrimitiveType.Cube, new Vector3(-3.99f,y,0), new Vector3(.01f,.02f,6.2f), DarkWood, default, false);
+            Part(null, PrimitiveType.Cube, new Vector3(3.99f,y,0), new Vector3(.01f,.02f,6.2f), DarkWood, default, false);
+            Part(null, PrimitiveType.Cube, new Vector3(0,y,-2.99f), new Vector3(7.9f,.02f,.01f), DarkWood, default, false);
+        }
+
+        // A lantern over the table, flickering.
+        var lantern = Root("Lantern", new Vector3(0,2.5f,.6f));
+        Part(lantern, PrimitiveType.Cube, new Vector3(0,.25f,0), new Vector3(.006f,.5f,.006f), Ink, default, false);
+        Part(lantern, PrimitiveType.Cube, Vector3.zero, new Vector3(.16f,.22f,.16f), new Color(1,.8f,.45f), default, false);
+        var glow = new GameObject("Lantern light").AddComponent<Light>();
+        glow.transform.SetParent(lantern, false);
+        glow.type = LightType.Point; glow.range = 4; glow.intensity = 1.2f; glow.color = new Color(1,.72f,.4f);
+        glow.gameObject.AddComponent<Flicker>();
     }
 }

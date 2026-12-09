@@ -17,12 +17,12 @@ public sealed class MelodyStaff
     public void Draw(float w,float h,SingingLock song,float level=0)
     {
         if(label==null) label=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
-        int phrase=song.Song.phraseLength, current=song.Count, nextPage=current/phrase;
+        var tune=song.Song; int current=song.Count, nextPage=tune.PhraseOf(Mathf.Min(current,song.Target-1));
         if(nextPage!=page) { page=nextPage; changed=Time.unscaledTime; }
         float slide=Mathf.SmoothStep(0,1,(Time.unscaledTime-changed)/.16f);
         GUI.BeginGroup(new Rect((w-570)/2,h-276,570,264));
         Fill(0,0,570,264,Ink); Fill(2,2,566,260,Paper);
-        Text(18,6,534,22,"Phrase "+(page+1)+" / "+((song.Target+phrase-1)/phrase)+"     •     Note "+(current+1)+" / "+song.Target+"     •     Score in C",14,Ink);
+        Text(18,6,534,22,"Phrase "+(page+1)+" / "+tune.PhraseCount(song.Target)+"     •     Note "+(current+1)+" / "+song.Target+"     •     Score in C",14,Ink);
         for(int line=0;line<5;line++) Fill(20,50+9*line,530,1,Ink);
         Fill(20,50,1,37,Ink);
         // Bass clef curls around the F line, with one dot on either side.
@@ -56,10 +56,9 @@ public sealed class MelodyStaff
     }
     void DrawPhrase(int index,float offset,SingingLock song)
     {
-        int current=song.Count, phrase=song.Song.phraseLength;
+        int current=song.Count, first=song.Song.PhraseStart(index), phrase=Mathf.Min(song.Song.PhraseStart(index+1),song.Target)-first;
         for(int i=0;i<phrase;i++) {
-            int n=index*phrase+i;
-            if(n>=song.Target) break;
+            int n=first+i;
             int degree=Degree[song.Song.notes[n]];
             float x=offset+(i+.5f)*Lane/phrase;
             // Bottom line is G2. C3 sits three diatonic steps above it.

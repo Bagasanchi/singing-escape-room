@@ -7,9 +7,17 @@ public static class MusicRoomBuild
 {
     public static void Windows()
     {
-        var tune=SongData.Load();
-        if(tune.Problem().Length>0) throw new Exception("Song "+tune.Problem());
-        if(Resources.Load<SongData>(SongData.ResourcePath)==null) throw new Exception("Song asset missing at Resources/"+SongData.ResourcePath);
+        foreach(var room in RoomCatalog.Rooms) {
+            var asset=Resources.Load<SongData>(room.SongPath);
+            if(asset==null) throw new Exception("Song asset missing at Resources/"+room.SongPath);
+            if(asset.Problem().Length>0) throw new Exception(room.Name+" song "+asset.Problem());
+            if(!asset.IsCode(asset.lockCode)) throw new Exception(room.Name+" lock rejects its own code");
+            if(asset.PhraseCount(asset.NoteCount)<1) throw new Exception(room.Name+" has no sheet music lines");
+        }
+        var boat=SongData.Load(SongData.RowBoatPath);
+        foreach(string g in new[]{"Row, row, row your boat","row your boat"}) if(!boat.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
+        if(boat.IsCorrectGuess("Michael row the boat ashore")) throw new Exception("Accepted wrong boat song");
+        var tune=SongData.Load(SongData.TwinklePath);
         foreach(string g in new[]{"Twinkle, Twinkle, Little Star","twinkle twinkle","TWINKLE little star!","Ah! vous dirai-je, maman"})
             if(!tune.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
         foreach(string g in new[]{"","Alphabet song","Baa Baa Black Sheep","little star","twinkle"})
