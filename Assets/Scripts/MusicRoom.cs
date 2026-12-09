@@ -6,9 +6,9 @@ using UnityEngine.SceneManagement;
 public sealed class MusicRoom : MonoBehaviour
 {
     readonly string[] clues = {
-        "A brass star. Its inscription reads: a little light that twinkles twice.",
-        "An astronomer's sketch shows a diamond hanging high above the world.",
-        "The music box plays the same tune as the alphabet song. Its lid reads: Twinkle, Twinkle, Little Star." };
+        "A brass star, warm from the lamp. Engraved on the back, half worn away: \"...how I wonder what you are.\"",
+        "An astronomer's sketch: a diamond hung up above the world so high. In the margin one word is written twice, the second time smaller, like an echo.",
+        "The music box clicks, plays four notes and jams. Scratched under the lid: \"Mozart wrote twelve variations on me.\"" };
     readonly GameObject[] seals = new GameObject[3];
     readonly bool[] found = new bool[3];
     readonly Color brass = new Color(.93f,.65f,.22f);
@@ -20,7 +20,9 @@ public sealed class MusicRoom : MonoBehaviour
     string device, message = "", prompt = "";
     float messageUntil, nextSample, started, performanceStart;
     int cluesFound, lastPosition;
-    bool full, open, encore, escaped, preview;
+    bool full, open, encore, escaped, preview, guessed, guessing;
+    string guess = "";
+    int guessFrame, wrongGuesses;
     readonly MelodyStaff staff = new MelodyStaff();
     SingingLock song;
     float[] raw, mono;
@@ -66,7 +68,7 @@ public sealed class MusicRoom : MonoBehaviour
             if(transform.position.z>3.35f) { StopListening(); speaker.Stop(); escaped=true; walker.enabled=false; Cursor.lockState=CursorLockMode.None; Cursor.visible=true; return; }
         }
         prompt="";
-        if(preview)return;
+        if(preview||guessing)return;
         if(song!=null) {
             if(keys.escapeKey.wasPressedThisFrame) StopListening();
             else {
@@ -83,21 +85,63 @@ public sealed class MusicRoom : MonoBehaviour
                 if(keys.eKey.wasPressedThisFrame) {
                     if(!found[index]) { found[index]=true; cluesFound++; }
                     Say(clues[index]);
+                    if(index==2) StartCoroutine(Preview(4));
                 }
             }
         }
-        if(cluesFound==3 && !encore && Vector2.Distance(new Vector2(transform.position.x,transform.position.z),new Vector2(1.1f,3))<2.5f) {
+        bool atDoor=!encore && Vector2.Distance(new Vector2(transform.position.x,transform.position.z),new Vector2(1.1f,3))<2.5f;
+        if(atDoor && !guessed) {
+            prompt="E   Name the song";
+            if(keys.eKey.wasPressedThisFrame) OpenGuess();
+        }
+        else if(atDoor) {
             if(open)full=true;
             prompt="E   Sing     P   Hear melody"+(open?"":"     Tab   Change length");
             if(!open && keys.tabKey.wasPressedThisFrame) full=!full;
-            if(keys.pKey.wasPressedThisFrame)StartCoroutine(Preview());
+            if(keys.pKey.wasPressedThisFrame)StartCoroutine(Preview(full?42:7));
             else if(keys.eKey.wasPressedThisFrame)Begin();
         }
     }
-    IEnumerator Preview()
+    // Accepts any spelling of the title: case, spaces and punctuation are ignored.
+    public static bool IsCorrectGuess(string text)
+    {
+        string t=Letters(text);
+        return t.Contains("twinkletwinkle") || (t.Contains("twinkle") && t.Contains("star")) || t.Contains("ahvousdiraijemaman");
+    }
+    static string Letters(string text)
+    {
+        var sb=new System.Text.StringBuilder();
+        foreach(char c in (text??"").ToLowerInvariant()) if(char.IsLetter(c)) sb.Append(c);
+        return sb.ToString();
+    }
+    void OpenGuess()
+    {
+        guessing=true; guess=""; guessFrame=Time.frameCount;
+        walker.enabled=false; Cursor.lockState=CursorLockMode.None; Cursor.visible=true;
+    }
+    void CloseGuess()
+    {
+        guessing=false; walker.enabled=true; Cursor.lockState=CursorLockMode.Locked; Cursor.visible=false;
+    }
+    void SubmitGuess()
+    {
+        if(Letters(guess).Length==0) return;
+        if(IsCorrectGuess(guess)) {
+            guessed=true; CloseGuess();
+            Say("The brass plate glows. The door is listening now: press E to sing it.");
+            return;
+        }
+        wrongGuesses++;
+        string t=Letters(guess);
+        Say(t.Contains("alphabet")||t.Contains("abc")||t.Contains("baabaa")
+            ? "Same tune, wrong words. The clues point at the night sky."
+            : "The plate stays dark. "+(cluesFound<3?"Maybe another clue would help.":"Read the clues again."));
+        guess="";
+    }
+    IEnumerator Preview(int count)
     {
         preview=true;
-        int count=full?42:7, rate=22050, beat=Mathf.RoundToInt(rate*SingingLock.Beat);
+        int rate=22050, beat=Mathf.RoundToInt(rate*SingingLock.Beat);
         var data=new float[(count+count/7)*beat]; int start=0;
         for(int n=0;n<count;n++) {
             int length=beat*(n%7==6?2:1);
@@ -153,7 +197,8 @@ public sealed class MusicRoom : MonoBehaviour
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
         float w=Screen.width/scale,h=Screen.height/scale;
         if(escaped) { GUI.Box(new Rect(w/2-190,h/2-50,380,100),"ROOM CLEARED\n\n"+(encore?"Golden Star  •  Full verse":"Silver Star  •  Opening phrase")+"\n\nR   Play again"); return; }
-        GUI.Box(new Rect(14,14,310,64),"THE MUSIC ROOM    •    "+cluesFound+"/3 clues\n"+(open?"Exit through the singing door":cluesFound<3?"Find the three brass objects":"Approach the door   •   "+(full?"Full verse":"Opening phrase"))+"\nWASD   Walk      Mouse   Look");
+        GUI.Box(new Rect(14,14,310,64),"THE MUSIC ROOM    •    "+cluesFound+"/3 clues\n"+(open?"Exit through the singing door":guessed?"Sing at the door   •   "+(full?"Full verse":"Opening phrase"):cluesFound<3?"Find the three brass objects":"Name the song at the door")+"\nWASD   Walk      Mouse   Look");
+        if(guessing) { DrawGuess(w,h); if(Time.unscaledTime<messageUntil)GUI.Box(new Rect(w/2-315,h-132,630,50),message); return; }
         GUI.Label(new Rect(w/2-3,h/2-10,18,20),"+");
         if(song!=null) {
             staff.Draw(w,h,song);
@@ -163,5 +208,21 @@ public sealed class MusicRoom : MonoBehaviour
             preview?"Listen to the melody    •    Esc   Stop":prompt;
         if(text.Length>0)GUI.Box(new Rect(w/2-255,h-72,510,52),text);
         if(song==null && Time.unscaledTime<messageUntil)GUI.Box(new Rect(w/2-315,h-132,630,50),message);
+    }
+    void DrawGuess(float w,float h)
+    {
+        var e=Event.current;
+        if(e.type==EventType.KeyDown) {
+            if(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter) { SubmitGuess(); e.Use(); return; }
+            if(e.keyCode==KeyCode.Escape) { CloseGuess(); e.Use(); return; }
+        }
+        GUI.Box(new Rect(w/2-220,h/2-80,440,150),"The door has no handle, only a brass plate:\n\nNAME THE SONG, THEN SING IT"+(wrongGuesses>0?"\n\nWrong guesses: "+wrongGuesses:""));
+        // Skip the frame the panel opened so the E press doesn't land in the box.
+        if(Time.frameCount>guessFrame) {
+            GUI.SetNextControlName("Guess");
+            guess=GUI.TextField(new Rect(w/2-180,h/2+12,360,26),guess,40);
+            GUI.FocusControl("Guess");
+        }
+        GUI.Label(new Rect(w/2-180,h/2+44,360,20),"Enter   Guess        Esc   Back");
     }
 }

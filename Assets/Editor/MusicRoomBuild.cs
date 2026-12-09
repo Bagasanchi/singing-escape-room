@@ -7,6 +7,10 @@ public static class MusicRoomBuild
 {
     public static void Windows()
     {
+        foreach(string g in new[]{"Twinkle, Twinkle, Little Star","twinkle twinkle","TWINKLE little star!","Ah! vous dirai-je, maman"})
+            if(!MusicRoom.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
+        foreach(string g in new[]{"","Alphabet song","Baa Baa Black Sheep","little star","twinkle"})
+            if(MusicRoom.IsCorrectGuess(g)) throw new Exception("Accepted wrong guess: "+g);
         foreach(bool full in new[]{false,true}) {
             var game=new SingingLock(full);
             float time=SingingLock.LeadIn;
