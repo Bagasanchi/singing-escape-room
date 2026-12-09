@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: MaryHadALittleLamb
+  m_EditorClassIdentifier: 
+  title: 'Mary Had a Little Lamb'
+  acceptedAnswers:
+  - 'Mary Had a Little Lamb'
+  - 'Mary had'
+  - 'Little Lamb'
+  nearMissAnswers:
+  - 'Baa Baa'
+  nearMissReply: 'Right animal, wrong song. This one follows a girl to school.'
+  clues:
+  - 'A brass school bell sits on the teacher''s desk. Engraved around the rim: "...its fleece was white as snow."'
+  - 'The chalkboard shows today''s roll call in neat chalk: Pupils 2, Lambs 1, Desks 4. Underneath, underlined twice: "Call the roll from top to bottom." Someone has drawn a little sheep next to the lamb.'
+  - 'Inside the lunchbox is a wind-up toy lamb. It trots in a circle and bleats out a few notes. A note says: "It followed her to school one day."'
+  extraHints:
+  - 'Someone brought a pet to class, which was against the rules.'
+  - 'The pet is a young sheep, and its owner is a girl.'
+  - 'The title starts with a girl''s name: "Mary had a ___ ___."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '214'
+  lockedText: 'A red lunchbox with brass bands, locked with three number dials. Taped to the lid: "Take the roll call."'
+  notes:
+  - 4
+  - 2
+  - 0
+  - 2
+  - 4
+  - 4
+  - 4
+  - 2
+  - 2
+  - 2
+  - 4
+  - 7
+  - 7
+  - 4
+  - 2
+  - 0
+  - 2
+  - 4
+  - 4
+  - 4
+  - 4
+  - 2
+  - 2
+  - 4
+  - 2
+  - 0
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 4
+  beatSeconds: 0.45
+  phraseLength: 7
+  phraseStarts:
+  - 0
+  - 7
+  - 13
+  - 21
+  shortVersionNotes: 7

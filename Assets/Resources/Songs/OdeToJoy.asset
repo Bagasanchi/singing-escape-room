@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: OdeToJoy
+  m_EditorClassIdentifier: 
+  title: 'Ode to Joy'
+  acceptedAnswers:
+  - 'Ode to Joy'
+  - 'An die Freude'
+  - 'Joyful Joyful'
+  nearMissAnswers:
+  - 'Elise'
+  - 'Moonlight'
+  - 'Fifth'
+  nearMissReply: 'Right composer, wrong piece. Think of a whole choir singing.'
+  clues:
+  - 'A brass metronome ticks on the dressing table. A card tucked under it reads: "Symphony No. 9, last movement."'
+  - 'A concert poster for tonight: Choir 5 rows, Soloists 1, Conductor 2 bows. In pencil: "Count from the back of the stage to the front."'
+  - 'In the music case is a small brass harmonica. You play the first notes written on its box. The box is signed "L. van B."'
+  extraHints:
+  - 'It was written by a composer who was deaf by the time he finished it.'
+  - 'Beethoven put it in his last symphony, and a whole choir sings it.'
+  - 'The title is three words. The last one means happiness: "Ode to ___."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '512'
+  lockedText: 'A black music case with brass catches and a three-dial lock. A sticker says: "Stage order."'
+  notes:
+  - 4
+  - 4
+  - 5
+  - 7
+  - 7
+  - 5
+  - 4
+  - 2
+  - 0
+  - 0
+  - 2
+  - 4
+  - 4
+  - 2
+  - 2
+  - 4
+  - 4
+  - 5
+  - 7
+  - 7
+  - 5
+  - 4
+  - 2
+  - 0
+  - 0
+  - 2
+  - 4
+  - 2
+  - 0
+  - 0
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 2
+  beatSeconds: 0.4
+  phraseLength: 8
+  phraseStarts:
+  - 0
+  - 8
+  - 15
+  - 23
+  shortVersionNotes: 15

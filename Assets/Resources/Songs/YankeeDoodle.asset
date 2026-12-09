@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: YankeeDoodle
+  m_EditorClassIdentifier: 
+  title: 'Yankee Doodle'
+  acceptedAnswers:
+  - 'Yankee Doodle'
+  nearMissAnswers:
+  - 'Macaroni'
+  nearMissReply: 'That word is in the song, but it isn''t the title. Who rode to town on a pony?'
+  clues:
+  - 'A brass-rimmed drum with a feather tucked under the rope. Painted on the drum: "...stuck a feather in his cap."'
+  - 'The fort''s muster roll: Riders 7, Drummers 6, Fifers 2. A captain''s note: "Line up the riders first, then the band."'
+  - 'In the powder chest is a wooden fife. You blow it and it squeaks out a marching tune. Carved on it: "...and called it macaroni."'
+  extraHints:
+  - 'It''s an old marching song from the 1700s.'
+  - 'Someone rides to town on a pony and puts a feather in his hat.'
+  - 'Two silly words: "Yankee ___ went to town."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '762'
+  lockedText: 'A dark powder chest with brass bands and a three-dial lock. Burned into the lid: "Muster order."'
+  notes:
+  - 5
+  - 5
+  - 7
+  - 9
+  - 5
+  - 9
+  - 7
+  - 0
+  - 5
+  - 5
+  - 7
+  - 9
+  - 5
+  - 4
+  - 5
+  - 5
+  - 7
+  - 9
+  - 10
+  - 9
+  - 7
+  - 5
+  - 4
+  - 0
+  - 2
+  - 4
+  - 5
+  - 5
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 2
+  beatSeconds: 0.35
+  phraseLength: 8
+  phraseStarts:
+  - 0
+  - 8
+  - 14
+  - 22
+  shortVersionNotes: 8

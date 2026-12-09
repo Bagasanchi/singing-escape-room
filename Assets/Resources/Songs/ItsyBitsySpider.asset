@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: ItsyBitsySpider
+  m_EditorClassIdentifier: 
+  title: 'Itsy Bitsy Spider'
+  acceptedAnswers:
+  - 'Itsy Bitsy Spider'
+  - 'Incy Wincy Spider'
+  - 'Eensy Weensy Spider'
+  - 'Itsy Bitsy'
+  nearMissAnswers:
+  - 'Muffet'
+  nearMissReply: 'A spider, yes, but not that rhyme. This spider keeps climbing.'
+  clues:
+  - 'A small brass spider sits on the table on a thread of silver web. On its base: "...climbed up the water spout."'
+  - 'A weather chart for the week. Three days are marked: Day 7 "washed out", Day 4 "climbed", Day 1 "climbed again". Below: "Tell it in the order it happened in the song."'
+  - 'Inside the box is a rain gauge with a brass spider on top. Tipping it makes a little chime play a tune. Scratched on the side: "Down came the rain."'
+  extraHints:
+  - 'It has hand movements: fingers climbing up, rain falling down.'
+  - 'A tiny spider gets washed out by the rain and tries again.'
+  - 'Its name depends on where you grew up: "Itsy ___", "Incy Wincy" or "Eensy Weensy".'
+  teaserClue: 2
+  teaserNotes: 6
+  lockedClue: 2
+  lockCode: '471'
+  lockedText: 'A cardboard box with brass corners and a three-dial lock. Written on the lid: "Follow the story."'
+  notes:
+  - 0
+  - 5
+  - 5
+  - 5
+  - 7
+  - 9
+  - 9
+  - 9
+  - 7
+  - 5
+  - 7
+  - 9
+  - 5
+  - 9
+  - 9
+  - 10
+  - 12
+  - 12
+  - 10
+  - 9
+  - 10
+  - 12
+  - 9
+  - 5
+  - 5
+  - 7
+  - 9
+  - 9
+  - 7
+  - 5
+  - 7
+  - 9
+  - 5
+  - 0
+  - 0
+  - 5
+  - 5
+  - 5
+  - 7
+  - 9
+  - 9
+  - 9
+  - 7
+  - 5
+  - 7
+  - 9
+  - 5
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  beatSeconds: 0.3
+  phraseLength: 13
+  phraseStarts:
+  - 0
+  - 13
+  - 23
+  - 33
+  shortVersionNotes: 13

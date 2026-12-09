@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: OldMacDonald
+  m_EditorClassIdentifier: 
+  title: 'Old MacDonald Had a Farm'
+  acceptedAnswers:
+  - 'Old MacDonald'
+  - 'Old McDonald'
+  - 'Old Mac Donald'
+  - 'EIEIO'
+  nearMissAnswers:
+  - 'Farmer in the Dell'
+  nearMissReply: 'Right place, wrong farmer. This one has a farm full of noisy animals.'
+  clues:
+  - 'A brass cowbell hangs from a nail by the table. Scratched inside it: "E-I-E-I-..."'
+  - 'The farm ledger lists the animals: Cows 3, Pigs 5, Ducks 8, Sheep 1. A note at the bottom: "Count them in this order: moo, oink, quack."'
+  - 'In the feed bin is a wooden toy tractor. Pulling it along plays a short tune. Burned into the seat: "With a moo moo here..."'
+  extraHints:
+  - 'Each verse adds another animal and the noise it makes.'
+  - 'It''s about a farmer and all of his animals.'
+  - 'The farmer''s name: "Old Mac___ had a farm."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '358'
+  lockedText: 'A green feed bin, its lid held down by a brass three-dial lock. Chalked on the side: "Feed them by their sounds."'
+  notes:
+  - 5
+  - 5
+  - 5
+  - 0
+  - 2
+  - 2
+  - 0
+  - 9
+  - 9
+  - 7
+  - 7
+  - 5
+  - 0
+  - 5
+  - 5
+  - 5
+  - 0
+  - 2
+  - 2
+  - 0
+  - 9
+  - 9
+  - 7
+  - 7
+  - 5
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 3
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 4
+  beatSeconds: 0.4
+  phraseLength: 7
+  phraseStarts:
+  - 0
+  - 7
+  - 12
+  - 20
+  shortVersionNotes: 7

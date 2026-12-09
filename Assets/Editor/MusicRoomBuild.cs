@@ -13,6 +13,8 @@ public static class MusicRoomBuild
             if(asset.Problem().Length>0) throw new Exception(room.Name+" song "+asset.Problem());
             if(!asset.IsCode(asset.lockCode)) throw new Exception(room.Name+" lock rejects its own code");
             if(asset.PhraseCount(asset.NoteCount)<1) throw new Exception(room.Name+" has no sheet music lines");
+            if(!asset.IsCorrectGuess(asset.title)) throw new Exception(room.Name+" rejects its own title");
+            if(room.TableClue==null||room.WallClue==null||room.SideClue==null) throw new Exception(room.Name+" is missing a clue prop");
         }
         var boat=SongData.Load(SongData.RowBoatPath);
         foreach(string g in new[]{"Row, row, row your boat","row your boat"}) if(!boat.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);

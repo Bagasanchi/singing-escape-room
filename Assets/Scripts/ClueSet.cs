@@ -11,6 +11,9 @@ public sealed class ClueSet
     public int Found { get; private set; }
     public bool AllFound => Found == clues.Length;
     public int Looked { get; set; } = -1;
+    public bool IsFound(int index) => found[index];
+    // Read-only view for the HUD's clue dots.
+    public bool[] Flags => found;
 
     public ClueSet(GameObject[] clues)
     {

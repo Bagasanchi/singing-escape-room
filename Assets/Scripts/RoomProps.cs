@@ -1,10 +1,10 @@
 using UnityEngine;
 
 // Builds the room's props from tinted primitives: the three brass clue objects and the decor around them.
-public static class RoomProps
+public static partial class RoomProps
 {
     public static readonly Color Brass = new Color(.93f,.65f,.22f);
-    static readonly Color Wood = new Color(.36f,.20f,.09f), DarkWood = new Color(.22f,.12f,.06f),
+    internal static readonly Color Wood = new Color(.36f,.20f,.09f), DarkWood = new Color(.22f,.12f,.06f),
         Paper = new Color(.93f,.88f,.76f), Ink = new Color(.16f,.14f,.13f), Rug = new Color(.45f,.12f,.14f),
         RugBorder = new Color(.78f,.58f,.30f), Silver = new Color(.75f,.78f,.85f), Wax = new Color(.96f,.92f,.82f);
     static Material baseMaterial;
@@ -34,7 +34,7 @@ public static class RoomProps
     {
         var obj = Part(null, PrimitiveType.Cube, position, size, color); obj.name = name; return obj;
     }
-    static Transform Root(string name, Vector3 position, float yaw = 0)
+    internal static Transform Root(string name, Vector3 position, float yaw = 0)
     {
         var root = new GameObject(name).transform;
         root.position = position; root.eulerAngles = new Vector3(0, yaw, 0);
@@ -71,7 +71,7 @@ public static class RoomProps
         return root.gameObject;
     }
 
-    static void SideTable(Vector3 position)
+    internal static void SideTable(Vector3 position)
     {
         var table = Root("Side table", position, 0);
         Part(table, PrimitiveType.Cube, new Vector3(0,.5f,0), new Vector3(.7f,.05f,.55f), Wood);
@@ -140,7 +140,7 @@ public static class RoomProps
     }
 
     // ---- The Boathouse ----
-    static readonly Color Plank = new Color(.55f,.45f,.33f), Water = new Color(.20f,.42f,.62f), Red = new Color(.75f,.16f,.14f),
+    internal static readonly Color Plank = new Color(.55f,.45f,.33f), Water = new Color(.20f,.42f,.62f), Red = new Color(.75f,.16f,.14f),
         White = new Color(.92f,.92f,.88f), Rope = new Color(.70f,.60f,.42f);
 
     // Clue 1: an oar with brass bands, lying across the table.

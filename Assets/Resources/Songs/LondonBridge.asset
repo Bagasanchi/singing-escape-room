@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: LondonBridge
+  m_EditorClassIdentifier: 
+  title: 'London Bridge Is Falling Down'
+  acceptedAnswers:
+  - 'London Bridge'
+  - 'Falling Down'
+  nearMissAnswers:
+  - 'Tower Bridge'
+  nearMissReply: 'Close, but that bridge is still standing. This one keeps falling down.'
+  clues:
+  - 'A brass model of an old stone bridge, cracked through the middle. On its plaque: "...my fair lady."'
+  - 'A city map with three bridges circled and numbered, listed west to east: Westminster 6, Tower 3, London 9. In the corner, in red ink: "Inspect them from east to west."'
+  - 'In the toolbox: a trowel, a brick and a small brass whistle. Blowing the whistle gives a few notes. A note reads: "Build it up with iron and steel."'
+  extraHints:
+  - 'The song is about something big that keeps breaking.'
+  - 'It''s a very old singing game, where two children make an arch and catch the others.'
+  - 'A famous bridge in a big city, and what it keeps doing: "___ ___ is falling down."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '936'
+  lockedText: 'A heavy blue toolbox with brass bands and a three-dial lock. Stamped on it: "Bridge inspections only."'
+  notes:
+  - 7
+  - 9
+  - 7
+  - 5
+  - 4
+  - 5
+  - 7
+  - 2
+  - 4
+  - 5
+  - 4
+  - 5
+  - 7
+  - 7
+  - 9
+  - 7
+  - 5
+  - 4
+  - 5
+  - 7
+  - 2
+  - 7
+  - 4
+  - 0
+  beats:
+  - 1.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 2
+  - 2
+  - 1
+  - 3
+  beatSeconds: 0.35
+  phraseLength: 7
+  phraseStarts:
+  - 0
+  - 7
+  - 13
+  - 20
+  shortVersionNotes: 7

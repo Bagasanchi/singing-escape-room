@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: HappyBirthday
+  m_EditorClassIdentifier: 
+  title: 'Happy Birthday to You'
+  acceptedAnswers:
+  - 'Happy Birthday'
+  - 'Happy Birthday to You'
+  nearMissAnswers:
+  - 'Jolly'
+  - 'Fellow'
+  nearMissReply: 'A party song, but not that one. Sing it when the candles are lit.'
+  clues:
+  - 'A cake with brass candle holders waits on the table. Iced across the top: "...to you!"'
+  - 'A party invitation: "Come at 3! Guests 3, Presents 4, Cake 5." Underneath, written backwards: "sdrawkcab ti daer."'
+  - 'The present holds a tiny music box shaped like a cake. Lifting the lid plays a few notes you''ve heard at every party.'
+  extraHints:
+  - 'You''ve sung it at least once a year.'
+  - 'People sing it right before someone blows out the candles.'
+  - 'The first line ends with "to you": "Happy ___ to you."'
+  teaserClue: 2
+  teaserNotes: 6
+  lockedClue: 2
+  lockCode: '543'
+  lockedText: 'A wrapped present with a brass ribbon and a three-dial lock. The tag says: "Read the invitation."'
+  notes:
+  - 0
+  - 0
+  - 2
+  - 0
+  - 5
+  - 4
+  - 0
+  - 0
+  - 2
+  - 0
+  - 7
+  - 5
+  - 0
+  - 0
+  - 12
+  - 9
+  - 5
+  - 4
+  - 2
+  - 10
+  - 10
+  - 9
+  - 5
+  - 7
+  - 5
+  beats:
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 2
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 2
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 2
+  beatSeconds: 0.45
+  phraseLength: 6
+  phraseStarts:
+  - 0
+  - 6
+  - 12
+  - 19
+  shortVersionNotes: 6

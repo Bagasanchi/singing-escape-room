@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: JingleBells
+  m_EditorClassIdentifier: 
+  title: 'Jingle Bells'
+  acceptedAnswers:
+  - 'Jingle Bells'
+  - 'Jingle all the way'
+  nearMissAnswers:
+  - 'Silent'
+  - 'Deck'
+  - 'Rock'
+  nearMissReply: 'A winter song, but not that one. Listen for bells on a sleigh.'
+  clues:
+  - 'A string of brass sleigh bells lies on the table. A ribbon tied to it reads: "...in a one-horse open sleigh."'
+  - 'The race scoreboard from this morning''s sleigh race: Dancer 4, Comet 7, Blitz 9. Underneath: "Fastest first. Lowest time wins."'
+  - 'Inside the chest is a tiny wooden sleigh on runners. When you push it, little bells ring out a tune. A tag says: "Dashing through the snow!"'
+  extraHints:
+  - 'People sing it in winter, often around the holidays.'
+  - 'It''s about a fast ride through the snow, pulled by a horse.'
+  - 'The chorus starts with the same two words three times: "___ ___, ___ ___..."'
+  teaserClue: 2
+  teaserNotes: 7
+  lockedClue: 2
+  lockCode: '479'
+  lockedText: 'A velvet-red chest with a brass three-dial lock. Carved in the lid: "The race results open me."'
+  notes:
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 7
+  - 0
+  - 2
+  - 4
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 2
+  - 2
+  - 4
+  - 2
+  - 7
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  - 7
+  - 0
+  - 2
+  - 4
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
+  - 4
+  - 4
+  - 4
+  - 4
+  - 7
+  - 7
+  - 5
+  - 2
+  - 0
+  beats:
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 4
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 4
+  - 1
+  - 1
+  - 1.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 0.5
+  - 0.5
+  - 1
+  - 1
+  - 1
+  - 1
+  - 4
+  beatSeconds: 0.35
+  phraseLength: 11
+  phraseStarts:
+  - 0
+  - 11
+  - 26
+  - 37
+  shortVersionNotes: 11

@@ -3,14 +3,30 @@
   <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
 
     <ui:VisualElement name="hud" class="hud card" picking-mode="Ignore">
-      <ui:Label name="roomName" class="hud-room" picking-mode="Ignore" />
+      <ui:VisualElement class="hud-title-row" picking-mode="Ignore">
+        <ui:Label name="roomNumber" class="hud-number" picking-mode="Ignore" />
+        <ui:Label name="roomName" class="hud-room" picking-mode="Ignore" />
+      </ui:VisualElement>
       <ui:Label name="goal" class="hud-goal" picking-mode="Ignore" />
       <ui:VisualElement class="hud-row" picking-mode="Ignore">
+        <ui:VisualElement name="cluePips" class="hud-chip pips" picking-mode="Ignore" />
         <ui:Label name="clueCount" class="hud-chip" picking-mode="Ignore" />
         <ui:Label name="timer" class="hud-chip" picking-mode="Ignore" />
         <ui:Label name="difficultyChip" class="hud-chip" picking-mode="Ignore" />
       </ui:VisualElement>
       <ui:Label name="keys" class="hud-keys" picking-mode="Ignore" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="journal" class="journal card hidden" picking-mode="Ignore">
+      <ui:Label text="CLUE JOURNAL" class="journal-title" picking-mode="Ignore" />
+      <ui:ScrollView name="journalList" class="journal-list" mode="Vertical" horizontal-scroller-visibility="Hidden" picking-mode="Ignore" />
+      <ui:Label text="J  close" class="journal-foot" picking-mode="Ignore" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="intro" class="intro hidden" picking-mode="Ignore">
+      <ui:Label name="introNumber" class="intro-number" picking-mode="Ignore" />
+      <ui:Label name="introName" class="intro-name" picking-mode="Ignore" />
+      <ui:Label name="introTagline" class="intro-tagline" picking-mode="Ignore" />
     </ui:VisualElement>
 
     <ui:Label name="bigClock" class="big-clock hidden" picking-mode="Ignore" />
@@ -39,6 +55,7 @@
         <ui:Label name="endTitle" class="dialog-title big" />
         <ui:Label name="endStars" class="end-stars" />
         <ui:Label name="endDetail" class="dialog-note" />
+        <ui:Label name="endFinale" class="end-finale hidden" />
         <ui:VisualElement class="button-row">
           <ui:Button name="endTitleScreen" text="Title (T)" class="game-button quiet" />
           <ui:Button name="endRetry" text="Play again (R)" class="game-button quiet" />
@@ -51,6 +68,12 @@
       <ui:VisualElement class="dialog card">
         <ui:Label text="Paused" class="dialog-title big" />
         <ui:Slider name="pauseVolume" label="Volume" low-value="0" high-value="1" class="setting" />
+        <ui:VisualElement class="controls">
+          <ui:Label text="CONTROLS" class="controls-title" />
+          <ui:Label text="WASD  walk          Mouse  look          E  use / read" class="controls-line" />
+          <ui:Label text="J  clue journal          H  hint (costs time)          Esc  pause" class="controls-line" />
+          <ui:Label text="At the door:  E  sing     P  hear melody     Tab  full song     M  mic     Q  difficulty" class="controls-line" />
+        </ui:VisualElement>
         <ui:VisualElement class="button-row">
           <ui:Button name="pauseTitle" text="Quit to title" class="game-button quiet" />
           <ui:Button name="pauseRestart" text="Restart room" class="game-button quiet" />
@@ -63,26 +86,28 @@
       <ui:VisualElement class="title-column">
         <ui:Label text="SINGING ESCAPE ROOM" class="game-title" />
         <ui:Label text="Find the clues. Name the song. Sing your way out." class="game-tagline" />
-        <ui:VisualElement name="roomList" class="room-list" />
-        <ui:VisualElement class="card settings">
-          <ui:VisualElement class="setting-row">
-            <ui:Label text="Difficulty" class="setting-label" />
-            <ui:Button name="titleDifficulty" class="game-button quiet setting-value" />
-          </ui:VisualElement>
-          <ui:VisualElement class="setting-row">
-            <ui:Label text="Microphone" class="setting-label" />
-            <ui:Button name="titleMic" class="game-button quiet setting-value" />
-          </ui:VisualElement>
-          <ui:VisualElement class="setting-row">
-            <ui:Label text="Mic check" class="setting-label" />
-            <ui:VisualElement class="meter">
-              <ui:VisualElement name="titleMeterFill" class="meter-fill" />
+        <ui:Label name="titleProgress" class="title-progress" />
+        <ui:VisualElement class="title-body">
+          <ui:ScrollView name="roomScroll" class="room-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement name="roomList" class="room-grid" />
+          </ui:ScrollView>
+          <ui:VisualElement class="title-side">
+            <ui:VisualElement class="card settings">
+              <ui:Label text="SETTINGS" class="side-title" />
+              <ui:Label text="Difficulty" class="setting-label" />
+              <ui:Button name="titleDifficulty" class="game-button quiet setting-value" />
+              <ui:Label text="Microphone" class="setting-label" />
+              <ui:Button name="titleMic" class="game-button quiet setting-value" />
+              <ui:Label text="Mic check" class="setting-label" />
+              <ui:VisualElement class="meter">
+                <ui:VisualElement name="titleMeterFill" class="meter-fill" />
+              </ui:VisualElement>
+              <ui:Label name="titleMicNote" class="setting-note" />
+              <ui:Slider name="titleVolume" label="Volume" low-value="0" high-value="1" class="setting" />
             </ui:VisualElement>
+            <ui:Button name="titleStart" class="game-button start-button" />
           </ui:VisualElement>
-          <ui:Label name="titleMicNote" class="setting-note" />
-          <ui:Slider name="titleVolume" label="Volume" low-value="0" high-value="1" class="setting" />
         </ui:VisualElement>
-        <ui:Button name="titleStart" class="game-button start-button" />
       </ui:VisualElement>
     </ui:VisualElement>
 

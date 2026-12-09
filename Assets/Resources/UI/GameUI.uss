@@ -23,6 +23,19 @@
     top: 16px;
     max-width: 420px;
 }
+.hud-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+.hud-number {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(30, 22, 12);
+    background-color: rgb(230, 170, 70);
+    border-radius: 5px;
+    padding: 1px 6px;
+    margin-right: 8px;
+}
 .hud-room {
     font-size: 20px;
     -unity-font-style: bold;
@@ -207,9 +220,133 @@
     align-items: center;
     justify-content: center;
 }
+/* Clue pips in the HUD: one dot per clue, lit once read */
+.pips {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px;
+}
+.pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 6px;
+    margin-right: 4px;
+    border-width: 2px;
+    border-color: rgb(230, 170, 70);
+    background-color: rgba(0, 0, 0, 0);
+}
+.pip.lit {
+    background-color: rgb(255, 205, 90);
+}
+
+/* Clue journal, right side */
+.journal {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 380px;
+    max-height: 70%;
+}
+.journal-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(240, 180, 80);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+.journal-list {
+    flex-shrink: 1;
+}
+.journal-entry {
+    white-space: normal;
+    font-size: 14px;
+    margin-bottom: 8px;
+    padding-left: 8px;
+    border-left-width: 3px;
+    border-color: rgb(196, 140, 50);
+}
+.journal-entry.muted {
+    color: rgb(170, 158, 138);
+    border-color: rgb(110, 90, 60);
+}
+.journal-foot {
+    font-size: 12px;
+    color: rgb(190, 178, 155);
+    margin-top: 4px;
+    -unity-text-align: middle-right;
+}
+
+/* Room intro banner, fades out on its own */
+.intro {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 26%;
+    align-items: center;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.8s;
+}
+.intro.fading {
+    opacity: 0;
+}
+.intro-number {
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: rgb(240, 200, 120);
+}
+.intro-name {
+    font-size: 52px;
+    -unity-font-style: bold;
+    color: rgb(255, 235, 200);
+    letter-spacing: 3px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(0, 0, 0, 0.8);
+}
+.intro-tagline {
+    font-size: 18px;
+    -unity-font-style: italic;
+    color: rgb(230, 215, 190);
+}
+
+/* Pause menu controls */
+.controls {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-color: rgba(196, 140, 50, 0.5);
+}
+.controls-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: rgb(240, 180, 80);
+    -unity-text-align: middle-center;
+}
+.controls-line {
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    color: rgb(220, 205, 180);
+    margin-top: 3px;
+}
+
+.end-finale {
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: rgb(30, 22, 12);
+    background-color: rgb(240, 190, 90);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 6px;
+}
+
+/* Title screen */
 .title-column {
-    width: 620px;
-    max-width: 94%;
+    width: 1120px;
+    max-width: 96%;
+    max-height: 96%;
     align-items: stretch;
 }
 .game-title {
@@ -221,37 +358,127 @@
 }
 .game-tagline {
     -unity-text-align: middle-center;
-    margin-bottom: 18px;
     color: rgb(210, 198, 175);
 }
-.room-list {
+.title-progress {
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    color: rgb(255, 205, 90);
+    margin-top: 4px;
     margin-bottom: 14px;
 }
-.room-button {
+.title-body {
     flex-direction: row;
+    align-items: flex-start;
+    flex-shrink: 1;
+}
+.room-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    max-height: 470px;
+    margin-right: 14px;
+}
+.room-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
-    -unity-text-align: middle-left;
-    margin: 4px 0;
-    padding: 10px 16px;
 }
-.room-button.selected {
-    border-width: 3px;
-    border-color: rgb(255, 235, 190);
-}
-.settings {
-    margin-bottom: 14px;
-}
-.setting-row {
+.room-card {
+    width: 49%;
+    height: 84px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border-width: 2px;
+    border-color: rgba(196, 140, 50, 0.45);
+    background-color: rgba(40, 30, 20, 0.9);
     flex-direction: row;
     align-items: center;
-    margin-top: 6px;
+    -unity-text-align: upper-left;
+}
+.room-card:hover {
+    border-color: rgb(230, 170, 70);
+    background-color: rgba(60, 44, 26, 0.95);
+}
+.room-card:active {
+    background-color: rgba(90, 64, 30, 0.95);
+}
+.room-card:focus {
+    border-color: rgb(255, 225, 160);
+}
+.room-card.selected {
+    border-width: 3px;
+    border-color: rgb(255, 225, 160);
+    background-color: rgba(110, 76, 30, 0.95);
+}
+.room-card:disabled {
+    opacity: 0.45;
+}
+.room-card-number {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: rgb(240, 180, 80);
+    width: 44px;
+    -unity-text-align: middle-center;
+}
+.room-card-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+.room-card-name {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(250, 238, 215);
+}
+.room-card-line {
+    font-size: 12px;
+    color: rgb(200, 188, 165);
+    white-space: normal;
+}
+.room-card-stars {
+    flex-direction: row;
+    margin-left: 6px;
+}
+.star {
+    width: 14px;
+    height: 14px;
+    rotate: 45deg;
+    margin: 0 5px;
+    border-width: 2px;
+    border-color: rgba(230, 170, 70, 0.6);
+}
+.star.silver {
+    background-color: rgb(200, 205, 215);
+    border-color: rgb(235, 240, 250);
+}
+.star.gold {
+    background-color: rgb(255, 200, 70);
+    border-color: rgb(255, 235, 170);
+}
+.title-side {
+    width: 330px;
+    flex-shrink: 0;
+}
+.settings {
+    margin-bottom: 12px;
+}
+.side-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: rgb(240, 180, 80);
+    margin-bottom: 2px;
 }
 .setting-label {
-    min-width: 110px;
+    font-size: 13px;
+    color: rgb(200, 188, 165);
+    margin-top: 8px;
+    margin-bottom: 3px;
 }
 .setting-value {
-    flex-grow: 1;
     margin: 0;
+    white-space: normal;
+    font-size: 14px;
 }
 .setting-note {
     font-size: 12px;
@@ -260,7 +487,6 @@
     white-space: normal;
 }
 .meter {
-    flex-grow: 1;
     height: 14px;
     background-color: rgba(255, 255, 255, 0.12);
     border-radius: 7px;
@@ -272,7 +498,8 @@
     background-color: rgb(90, 200, 120);
 }
 .start-button {
-    font-size: 22px;
+    font-size: 20px;
     padding: 12px;
     margin: 0;
+    white-space: normal;
 }

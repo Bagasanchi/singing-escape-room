@@ -31,7 +31,7 @@ public sealed class MusicRoom : MonoBehaviour
     float performanceStart, messageUntil, micCheckRestart;
     string message = "";
     int hintsUsed, wrongGuesses, entryClosedFrame = -10;
-    bool full, open, encore, preview, guessed, showFrameRate, unlocked, codeEntry;
+    bool full, open, encore, preview, guessed, showFrameRate, unlocked, codeEntry, lockSeen;
 
     void Start()
     {
@@ -45,7 +45,7 @@ public sealed class MusicRoom : MonoBehaviour
         walker = GetComponent<FirstPersonPlayer>(); eye = walker.playerCamera.GetComponent<Camera>();
         speaker = gameObject.AddComponent<AudioSource>();
         sound = gameObject.AddComponent<RoomAudio>();
-        var layout = RoomBuilder.Build(room.Theme);
+        var layout = RoomBuilder.Build(room);
         door = layout.Door;
         clues = new ClueSet(layout.Clues);
         ui = GameUI.Create(gameObject);
@@ -83,18 +83,18 @@ public sealed class MusicRoom : MonoBehaviour
     void RefreshTitle()
     {
         var rooms = RoomCatalog.Rooms;
-        var labels = new string[rooms.Length]; var openRooms = new bool[rooms.Length];
+        var cards = new GameUI.RoomCard[rooms.Length];
         for (int i = 0; i < rooms.Length; i++) {
-            openRooms[i] = RoomRecords.Unlocked(i);
             int stars = RoomRecords.Stars(i);
-            string record = !openRooms[i] ? "locked: clear the room before it"
-                : stars == 0 ? "not cleared yet"
-                : (stars == 2 ? "Golden Star" : "Silver Star") + "  •  best " + RunClock.Format(RoomRecords.BestTimeLeft(i)) + " left";
-            labels[i] = (i + 1) + ".  " + rooms[i].Name + "        " + record;
+            cards[i] = new GameUI.RoomCard {
+                Name = rooms[i].Name, Tagline = rooms[i].Tagline, Stars = stars, Open = RoomRecords.Unlocked(i),
+                Record = stars == 0 ? "Not cleared yet"
+                    : (stars == 2 ? "Golden Star" : "Silver Star") + "   •   best " + RunClock.Format(RoomRecords.BestTimeLeft(i)) + " left" };
         }
-        ui.TitleRooms(labels, openRooms, roomIndex);
+        ui.TitleRooms(cards, roomIndex, "Rooms cleared " + RoomRecords.ClearedCount() + " / " + rooms.Length
+            + "      •      Stars " + RoomRecords.TotalStars() + " / " + rooms.Length * 2);
         ui.TitleSettings(difficulty, "Mic: " + MicListener.Label, AudioListener.volume,
-            "Enter " + room.Name + "  (Enter)");
+            "Enter " + room.Name + "\n(Enter)");
     }
 
     void StartMicCheck()
@@ -124,7 +124,9 @@ public sealed class MusicRoom : MonoBehaviour
         ui.Title(false);
         phase = Phase.Exploring;
         LockCursor();
-        Say("Find the glowing brass clues, work out the song, then sing it at the door.");
+        ui.Intro(roomIndex + 1, RoomCatalog.Rooms.Length, room.Name, room.Tagline);
+        Say("Find the glowing brass clues, work out the song, then sing it at the door. J opens your clue journal.");
+        RefreshJournal();
     }
 
     void CycleDifficulty()
@@ -177,6 +179,7 @@ public sealed class MusicRoom : MonoBehaviour
         if (song != null) { UpdatePerformance(keys); return; }
         // The Esc that closed a panel must not also open the pause menu.
         if (keys.escapeKey.wasPressedThisFrame && Time.frameCount > entryClosedFrame + 1) { SetPaused(true); return; }
+        if (keys.jKey.wasPressedThisFrame) { RefreshJournal(); ui.Journal(!ui.JournalOpen); sound.Click(); }
         if (!open && keys.hKey.wasPressedThisFrame) GiveHint();
         LookForClues(keys);
         UpdateDoor(keys);
@@ -190,7 +193,7 @@ public sealed class MusicRoom : MonoBehaviour
         string goal = open ? "Walk out through the singing door"
             : guessed ? "Sing at the door   •   " + (full ? "Full song" : "Opening phrase")
             : clues.AllFound ? "Name the song at the door" : "Find the three glowing brass clues";
-        ui.Status(room.Name, clues.Found, clues.Count, goal, clock.Text, !open, difficulty);
+        ui.Status(room.Name, roomIndex + 1, RoomCatalog.Rooms.Length, clues.Flags, goal, clock.Text, !open, difficulty);
         ui.Countdown(clock.Text, !open && clock.TimeLeft <= RunClock.WarningSeconds, clock.TimeLeft <= RunClock.TickSeconds);
         bool singing = song != null;
         ui.Crosshair(!singing && !ui.EntryOpen);
@@ -205,10 +208,15 @@ public sealed class MusicRoom : MonoBehaviour
         StopListening(); speaker.Stop(); sound.Win();
         bool newBest = RoomRecords.Record(roomIndex, encore ? 2 : 1, clock.TimeLeft);
         phase = Phase.Cleared; ReleaseCursor(); ui.HideHud();
+        int total = RoomCatalog.Rooms.Length;
+        string finale = RoomRecords.ClearedCount() == total
+            ? "Every room is open! All " + total + " escaped   •   Stars " + RoomRecords.TotalStars() + " / " + total * 2
+              + (RoomRecords.TotalStars() < total * 2 ? "\nGo back for Golden Stars by singing the full songs." : "\nA perfect run. Bravo!")
+            : null;
         ui.Cleared(room.Name, encore,
             "Time left " + clock.Text + "   •   Hints " + hintsUsed + "   •   Wrong guesses " + wrongGuesses + "   •   " + difficulty
             + (newBest ? "\nNew best for this room!" : ""),
-            roomIndex + 1 < RoomCatalog.Rooms.Length);
+            roomIndex + 1 < total, finale);
         return true;
     }
 
@@ -224,10 +232,12 @@ public sealed class MusicRoom : MonoBehaviour
         if (!keys.eKey.wasPressedThisFrame) return;
         if (locked) {
             Say(tune.lockedText);
+            if (!lockSeen) { lockSeen = true; RefreshJournal(); }
             codeEntry = true; ui.OpenEntry("A brass lock with three number dials. Type the code:", tune.lockCode.Length); ReleaseCursor();
             return;
         }
         clues.MarkFound(index);
+        RefreshJournal();
         sound.Clue();
         Say(tune.Clue(index));
         if (index == tune.teaserClue && tune.teaserNotes > 0) StartCoroutine(Preview(Mathf.Min(tune.teaserNotes, tune.NoteCount)));
@@ -263,13 +273,14 @@ public sealed class MusicRoom : MonoBehaviour
         if (hints == null || hints.Length == 0) { Say("No more hints in this room."); return; }
         if (hintsUsed < hints.Length) { clock.Spend(RunClock.HintCost); hintsUsed++; sound.Click(); }
         Say("Hint " + hintsUsed + "/" + hints.Length + ":  " + hints[Mathf.Max(0, hintsUsed - 1)]);
+        RefreshJournal();
     }
 
     void SubmitCode()
     {
         if (ui.EntryText.Length == 0) return;
         if (tune.IsCode(ui.EntryText)) {
-            unlocked = true; ui.CloseEntry(); LockCursor(); sound.Door();
+            unlocked = true; ui.CloseEntry(); LockCursor(); sound.Door(); RefreshJournal();
             Say("Click. The lock springs open. Press E to look inside.");
             return;
         }
@@ -281,16 +292,35 @@ public sealed class MusicRoom : MonoBehaviour
         string guess = ui.EntryText;
         if (SongData.Letters(guess).Length == 0) return;
         if (tune.IsCorrectGuess(guess)) {
-            guessed = true; ui.CloseEntry(); LockCursor(); sound.Right();
+            guessed = true; ui.CloseEntry(); LockCursor(); sound.Right(); RefreshJournal();
             Say("The brass plate glows. The door is listening now: press E to sing it.");
             return;
         }
-        wrongGuesses++; clock.Spend(RunClock.WrongGuessCost); sound.Wrong();
+        wrongGuesses++; clock.Spend(RunClock.WrongGuessCost); sound.Wrong(); RefreshJournal();
         ui.EntryNote("Wrong guesses: " + wrongGuesses + "   (-" + RunClock.WrongGuessCost + "s)");
         Say(tune.IsNearMiss(guess)
             ? tune.nearMissReply
             : "The plate stays dark. " + (clues.AllFound ? "Read the clues again, or press H for a hint." : "Maybe another clue would help."));
         ui.ClearEntry();
+    }
+
+    // The journal lists each clue (read or not), the lock, hints bought and the song once named.
+    void RefreshJournal()
+    {
+        var entries = new System.Collections.Generic.List<string>(); var muted = new System.Collections.Generic.List<bool>();
+        string[] spots = { "On the table", "On the wall", "On the side table" };
+        for (int i = 0; i < clues.Count; i++) {
+            bool lockedHere = tune.HasLock && i == tune.lockedClue && !unlocked;
+            string where = i < spots.Length ? spots[i] : "Clue " + (i + 1);
+            if (clues.IsFound(i)) { entries.Add(where + ":  " + tune.Clue(i)); muted.Add(false); }
+            else if (lockedHere && lockSeen) { entries.Add(where + " (locked):  " + tune.lockedText); muted.Add(false); }
+            else { entries.Add(where + ":  not read yet." + (lockedHere ? " It looks locked." : "")); muted.Add(true); }
+        }
+        var hints = tune.extraHints;
+        for (int i = 0; hints != null && i < hintsUsed && i < hints.Length; i++) { entries.Add("Hint " + (i + 1) + ":  " + hints[i]); muted.Add(false); }
+        if (guessed) { entries.Add("The song:  " + tune.title + ". Sing it at the door."); muted.Add(false); }
+        else if (wrongGuesses > 0) { entries.Add("Wrong guesses so far: " + wrongGuesses); muted.Add(true); }
+        ui.JournalEntries(entries.ToArray(), muted.ToArray());
     }
 
     IEnumerator Preview(int count)
@@ -308,7 +338,7 @@ public sealed class MusicRoom : MonoBehaviour
     {
         string error = mic.Start(Time.unscaledTime);
         if (error != null) { StopListening(); Say(error); return; }
-        sound.Duck(true); staff.Reset();
+        sound.Duck(true); staff.Reset(); ui.Journal(false);
         song = new SingingLock(tune, full, difficulty); performanceStart = Time.unscaledTime;
     }
 

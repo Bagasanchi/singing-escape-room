@@ -111,6 +111,7 @@ public sealed class SongData : ScriptableObject
         var song = Resources.Load<SongData>(resourcePath);
         if (song != null && song.Problem().Length == 0) return song;
         if (song != null) Debug.LogWarning("Song '" + song.title + "' " + song.Problem() + ". Using the built-in song.");
+        else if (resourcePath != TwinklePath && resourcePath != RowBoatPath) Debug.LogError("No song asset at Resources/" + resourcePath + ". Using Twinkle Twinkle instead.");
         return resourcePath == RowBoatPath ? RowYourBoat() : Twinkle();
     }
     public const string TwinklePath = "Songs/TwinkleTwinkle", RowBoatPath = "Songs/RowYourBoat";

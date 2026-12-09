@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Turns the scene's plain room into the music room: paints it, cuts the doorway and places the clues.
+// Turns the scene's plain room into the chosen room: paints it, cuts the doorway and places the clues.
 public static class RoomBuilder
 {
     public static readonly Vector3 DoorPosition = new Vector3(1.1f,1.15f,3.1f);
@@ -11,14 +11,13 @@ public static class RoomBuilder
         public GameObject[] Clues;
     }
 
-    public static Layout Build(RoomTheme theme)
+    public static Layout Build(RoomCatalog.Room room)
     {
         var tableTop = GameObject.Find("Table_Top");
         RoomProps.Init(tableTop.GetComponent<Renderer>().sharedMaterial);
-        bool boat = theme == RoomTheme.Boathouse;
-        var teal = boat ? new Color(.22f,.29f,.35f) : new Color(.10f,.25f,.28f);
+        var teal = room.Walls;
         foreach (string name in new[]{"Wall_Left","Wall_Right","Wall_Front"}) Paint(GameObject.Find(name), teal);
-        Paint(GameObject.Find("Floor"), boat ? new Color(.50f,.40f,.29f) : new Color(.42f,.31f,.23f));
+        Paint(GameObject.Find("Floor"), room.Floor);
         Paint(tableTop, new Color(.49f,.26f,.11f));
         Paint(GameObject.Find("Table_Leg"), new Color(.28f,.15f,.08f));
 
@@ -33,7 +32,7 @@ public static class RoomBuilder
 
         var lamp = new GameObject("Reading light").AddComponent<Light>();
         lamp.type = LightType.Point; lamp.transform.position = new Vector3(0,2.7f,0);
-        lamp.range = 10; lamp.intensity = boat ? 3.5f : 5; lamp.color = boat ? new Color(.85f,.9f,1) : new Color(1,.88f,.72f);
+        lamp.range = 10; lamp.intensity = room.LightIntensity; lamp.color = room.Light;
 
         // The scene's "Hint" cube marks where the brass star stands.
         var placeholder = GameObject.Find("Hint");
@@ -41,10 +40,8 @@ public static class RoomBuilder
         placeholder.SetActive(false);
         Vector3 onWall = new Vector3(-3.97f,1.45f,-1.7f), onSideTable = new Vector3(2.9f,0,-2.4f);
         // Each room fills the same three spots: the table, the left wall and the side table.
-        var clues = boat
-            ? new[] { RoomProps.Oar(onTable), RoomProps.RiverMap(onWall), RoomProps.ToyBoat(onSideTable) }
-            : new[] { RoomProps.Star(onTable), RoomProps.StarChart(onWall), RoomProps.MusicBox(onSideTable) };
-        if (boat) RoomProps.BoathouseDecor(); else RoomProps.Decor();
+        var clues = new[] { room.TableClue(onTable), room.WallClue(onWall), room.SideClue(onSideTable) };
+        room.Decor?.Invoke();
         return new Layout { Door = door, Clues = clues };
     }
 
