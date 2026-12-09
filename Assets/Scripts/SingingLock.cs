@@ -4,12 +4,9 @@ using UnityEngine;
 // Each note has a fixed time slot. The first voiced pitch sets the singer's key.
 public sealed class SingingLock
 {
-    public static readonly int[] Notes = {
-        0,0,7,7,9,9,7, 5,5,4,4,2,2,0,
-        7,7,5,5,4,4,2, 7,7,5,5,4,4,2,
-        0,0,7,7,9,9,7, 5,5,4,4,2,2,0 };
-    public const float Beat = .4f;
-    public const float LeadIn = 4 * Beat;
+    public readonly SongData Song;
+    public float Beat => Song.beatSeconds;
+    public float LeadIn => 4 * Beat;
     public int Count { get; private set; }
     public int Target { get; }
     public int Hits { get; private set; }
@@ -19,15 +16,16 @@ public sealed class SingingLock
     public string Guidance { get; private set; }
     float start, end, lastHeard = -1, credit, tonic;
     bool keyed;
-    public SingingLock(bool full) {
-        Target = full ? Notes.Length : 7;
+    public SingingLock(SongData song, bool full) {
+        Song = song;
+        Target = full ? song.NoteCount : song.shortVersionNotes;
         Matched = new bool[Target];
-        start = LeadIn; end = start + Beat;
+        start = LeadIn; end = start + Song.Seconds(0);
         Guidance = "Get ready";
     }
     public void Advance(float time) {
         while (Count < Target && time >= end) {
-            Count++; start = end; end += Beat * (Count % 7 == 6 ? 2 : 1);
+            Count++; start = end; end += Song.Seconds(Count);
             credit = 0; Guidance = "Sing the highlighted note";
         }
         Progress = Mathf.Clamp01((time-start)/(end-start));
@@ -40,8 +38,8 @@ public sealed class SingingLock
         if (Count >= Target || time < start || Matched[Count]) return;
         if (hz <= 0) { Guidance = "Sing the highlighted note"; return; }
         float pitch = 12*Mathf.Log(hz/440f,2);
-        if (!keyed) { tonic = pitch - Notes[Count]; keyed = true; }
-        float error = pitch - tonic - Notes[Count];
+        if (!keyed) { tonic = pitch - Song.notes[Count]; keyed = true; }
+        float error = pitch - tonic - Song.notes[Count];
         if (Mathf.Abs(error) > 1f) { Guidance = error < 0 ? "Sing higher" : "Sing lower"; return; }
         credit += dt;
         Guidance = "On pitch";

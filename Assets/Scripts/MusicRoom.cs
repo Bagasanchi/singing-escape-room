@@ -5,10 +5,7 @@ using UnityEngine.SceneManagement;
 
 public sealed class MusicRoom : MonoBehaviour
 {
-    readonly string[] clues = {
-        "A brass star, warm from the lamp. Engraved on the back, half worn away: \"...how I wonder what you are.\"",
-        "An astronomer's sketch: a diamond hung up above the world so high. In the margin one word is written twice, the second time smaller, like an echo.",
-        "The music box clicks, plays four notes and jams. Scratched under the lid: \"Mozart wrote twelve variations on me.\"" };
+    SongData tune;
     readonly GameObject[] seals = new GameObject[3];
     readonly bool[] found = new bool[3];
     readonly Color brass = new Color(.93f,.65f,.22f);
@@ -30,6 +27,7 @@ public sealed class MusicRoom : MonoBehaviour
 
     void Start()
     {
+        tune=SongData.Load();
         walker=GetComponent<FirstPersonPlayer>(); eye=walker.playerCamera.GetComponent<Camera>();
         speaker=gameObject.AddComponent<AudioSource>();
         var teal=new Color(.10f,.25f,.28f);
@@ -84,8 +82,8 @@ public sealed class MusicRoom : MonoBehaviour
                 prompt="E   Read clue";
                 if(keys.eKey.wasPressedThisFrame) {
                     if(!found[index]) { found[index]=true; cluesFound++; }
-                    Say(clues[index]);
-                    if(index==2) StartCoroutine(Preview(4));
+                    Say(tune.Clue(index));
+                    if(index==2 && tune.teaserNotes>0) StartCoroutine(Preview(Mathf.Min(tune.teaserNotes,tune.NoteCount)));
                 }
             }
         }
@@ -98,21 +96,9 @@ public sealed class MusicRoom : MonoBehaviour
             if(open)full=true;
             prompt="E   Sing     P   Hear melody"+(open?"":"     Tab   Change length");
             if(!open && keys.tabKey.wasPressedThisFrame) full=!full;
-            if(keys.pKey.wasPressedThisFrame)StartCoroutine(Preview(full?42:7));
+            if(keys.pKey.wasPressedThisFrame)StartCoroutine(Preview(full?tune.NoteCount:tune.shortVersionNotes));
             else if(keys.eKey.wasPressedThisFrame)Begin();
         }
-    }
-    // Accepts any spelling of the title: case, spaces and punctuation are ignored.
-    public static bool IsCorrectGuess(string text)
-    {
-        string t=Letters(text);
-        return t.Contains("twinkletwinkle") || (t.Contains("twinkle") && t.Contains("star")) || t.Contains("ahvousdiraijemaman");
-    }
-    static string Letters(string text)
-    {
-        var sb=new System.Text.StringBuilder();
-        foreach(char c in (text??"").ToLowerInvariant()) if(char.IsLetter(c)) sb.Append(c);
-        return sb.ToString();
     }
     void OpenGuess()
     {
@@ -125,27 +111,27 @@ public sealed class MusicRoom : MonoBehaviour
     }
     void SubmitGuess()
     {
-        if(Letters(guess).Length==0) return;
-        if(IsCorrectGuess(guess)) {
+        if(SongData.Letters(guess).Length==0) return;
+        if(tune.IsCorrectGuess(guess)) {
             guessed=true; CloseGuess();
             Say("The brass plate glows. The door is listening now: press E to sing it.");
             return;
         }
         wrongGuesses++;
-        string t=Letters(guess);
-        Say(t.Contains("alphabet")||t.Contains("abc")||t.Contains("baabaa")
-            ? "Same tune, wrong words. The clues point at the night sky."
+        Say(tune.IsNearMiss(guess)
+            ? tune.nearMissReply
             : "The plate stays dark. "+(cluesFound<3?"Maybe another clue would help.":"Read the clues again."));
         guess="";
     }
     IEnumerator Preview(int count)
     {
         preview=true;
-        int rate=22050, beat=Mathf.RoundToInt(rate*SingingLock.Beat);
-        var data=new float[(count+count/7)*beat]; int start=0;
+        int rate=22050, total=0;
+        for(int n=0;n<count;n++) total+=Mathf.RoundToInt(rate*tune.Seconds(n));
+        var data=new float[total]; int start=0;
         for(int n=0;n<count;n++) {
-            int length=beat*(n%7==6?2:1);
-            float hz=261.63f*Mathf.Pow(2,SingingLock.Notes[n]/12f);
+            int length=Mathf.RoundToInt(rate*tune.Seconds(n));
+            float hz=261.63f*Mathf.Pow(2,tune.notes[n]/12f);
             for(int i=0;i<length*.88f;i++) data[start+i]=.18f*Mathf.Sin(2*Mathf.PI*hz*i/rate)*Mathf.Min(1,i/100f)*Mathf.Exp(-3f*i/length);
             start+=length;
         }
@@ -163,7 +149,7 @@ public sealed class MusicRoom : MonoBehaviour
             device=Microphone.devices[0]; mic=Microphone.Start(device,true,2,22050);
             if(!mic) { Say("Microphone unavailable. Check microphone access and retry."); return; }
             mono=new float[Mathf.NextPowerOfTwo(mic.frequency/32)]; raw=new float[mono.Length*mic.channels];
-            staff.Reset(); song=new SingingLock(full); performanceStart=started=Time.unscaledTime; lastPosition=-1;
+            staff.Reset(); song=new SingingLock(tune,full); performanceStart=started=Time.unscaledTime; lastPosition=-1;
         } catch(System.Exception) { StopListening(); Say("Microphone unavailable. Check input permissions and retry."); }
     }
     void Sample()

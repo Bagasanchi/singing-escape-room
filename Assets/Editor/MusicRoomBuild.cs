@@ -7,16 +7,20 @@ public static class MusicRoomBuild
 {
     public static void Windows()
     {
+        var tune=SongData.Load();
+        if(tune.Problem().Length>0) throw new Exception("Song "+tune.Problem());
+        if(Resources.Load<SongData>(SongData.ResourcePath)==null) throw new Exception("Song asset missing at Resources/"+SongData.ResourcePath);
         foreach(string g in new[]{"Twinkle, Twinkle, Little Star","twinkle twinkle","TWINKLE little star!","Ah! vous dirai-je, maman"})
-            if(!MusicRoom.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
+            if(!tune.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
         foreach(string g in new[]{"","Alphabet song","Baa Baa Black Sheep","little star","twinkle"})
-            if(MusicRoom.IsCorrectGuess(g)) throw new Exception("Accepted wrong guess: "+g);
+            if(tune.IsCorrectGuess(g)) throw new Exception("Accepted wrong guess: "+g);
+        if(!tune.IsNearMiss("The Alphabet Song")) throw new Exception("Near miss not recognised");
         foreach(bool full in new[]{false,true}) {
-            var game=new SingingLock(full);
-            float time=SingingLock.LeadIn;
+            var game=new SingingLock(tune,full);
+            float time=game.LeadIn;
             for(int n=0;n<game.Target;n++) {
-                float length=SingingLock.Beat*(n%7==6?2:1);
-                float hz=196*Mathf.Pow(2,SingingLock.Notes[n]/12f);
+                float length=tune.Seconds(n);
+                float hz=196*Mathf.Pow(2,tune.notes[n]/12f);
                 float[] wave=new float[1024];
                 for(int i=0;i<wave.Length;i++) wave[i]=.3f*Mathf.Sin(i*2*Mathf.PI*hz/22050);
                 float input=n==1?0:n==3?900:SingingLock.Detect(wave,22050);
@@ -26,7 +30,7 @@ public static class MusicRoomBuild
                 if(game.Count!=n+1 || game.Matched[n]!=(n!=1 && n!=3)) throw new Exception("Timed scoring failed at "+n);
             }
             if(game.Hits!=game.Target-2 || game.Hits<game.Required) throw new Exception("Passing score failed");
-            var silent=new SingingLock(full);
+            var silent=new SingingLock(tune,full);
             silent.Advance(100);
             if(silent.Count!=silent.Target || silent.Hits!=0) throw new Exception("Silent performance did not finish");
         }

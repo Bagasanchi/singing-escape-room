@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d41f00c454f44acd5561fa59c7c1b, type: 3}
+  m_Name: TwinkleTwinkle
+  m_EditorClassIdentifier: 
+  title: Twinkle, Twinkle, Little Star
+  acceptedAnswers:
+  - Twinkle Twinkle
+  - Twinkle Little Star
+  - Ah vous dirai-je maman
+  nearMissAnswers:
+  - Alphabet
+  - ABC
+  - Baa Baa
+  nearMissReply: Same tune, wrong words. The clues point at the night sky.
+  clues:
+  - 'A brass star, warm from the lamp. Engraved on the back, half worn away: "...how I wonder what you are."'
+  - 'An astronomer''s sketch: a diamond hung up above the world so high. In the margin one word is written twice, the second time smaller, like an echo.'
+  - 'The music box clicks, plays four notes and jams. Scratched under the lid: "Mozart wrote twelve variations on me."'
+  teaserNotes: 4
+  notes:
+  - 0
+  - 0
+  - 7
+  - 7
+  - 9
+  - 9
+  - 7
+  - 5
+  - 5
+  - 4
+  - 4
+  - 2
+  - 2
+  - 0
+  - 7
+  - 7
+  - 5
+  - 5
+  - 4
+  - 4
+  - 2
+  - 7
+  - 7
+  - 5
+  - 5
+  - 4
+  - 4
+  - 2
+  - 0
+  - 0
+  - 7
+  - 7
+  - 9
+  - 9
+  - 7
+  - 5
+  - 5
+  - 4
+  - 4
+  - 2
+  - 2
+  - 0
+  beats:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  beatSeconds: 0.4
+  phraseLength: 7
+  shortVersionNotes: 7
