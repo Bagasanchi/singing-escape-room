@@ -27,7 +27,7 @@ public sealed class MusicRoom : MonoBehaviour
     float performanceStart, messageUntil;
     string message = "", prompt = "";
     int hintsUsed, wrongGuesses;
-    bool full, open, encore, escaped, lost, preview, guessed;
+    bool full, open, encore, escaped, lost, preview, guessed, showFrameRate;
 
     void Start()
     {
@@ -46,6 +46,7 @@ public sealed class MusicRoom : MonoBehaviour
     void Update()
     {
         var keys = Keyboard.current; if (keys == null) return;
+        if (keys.f1Key.wasPressedThisFrame) showFrameRate = !showFrameRate;
         if (escaped || lost) { if (keys.rKey.wasPressedThisFrame) SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); return; }
         clues.Shine(Time.time);
         // The clock runs while you explore, stops while you sing, and stops for good once the door opens.
@@ -188,6 +189,7 @@ public sealed class MusicRoom : MonoBehaviour
         float scale = Mathf.Min(Screen.width / 800f, Screen.height / 480f);
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
         float w = Screen.width / scale, h = Screen.height / scale;
+        if (showFrameRate && Event.current.type == EventType.Repaint) RoomHud.FrameRate(w);
         if (escaped) { RoomHud.Cleared(w, h, encore, clock.Text, hintsUsed, wrongGuesses, difficulty); return; }
         if (lost) { RoomHud.OutOfTime(w, h, guessed, clues.Found, clues.Count); return; }
         string goal = open ? "Exit through the singing door"

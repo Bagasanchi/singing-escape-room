@@ -20,6 +20,14 @@ public static class RoomHud
         GUI.Label(new Rect(w/2-60,12,120,32), time, countdown);
     }
 
+    // F1 shows the frame rate, smoothed so it's readable.
+    static float frameTime = 1 / 60f;
+    public static void FrameRate(float w)
+    {
+        frameTime = Mathf.Lerp(frameTime, Time.unscaledDeltaTime, .05f);
+        GUI.Label(new Rect(w-110,8,100,20), Mathf.RoundToInt(1 / frameTime) + " fps  " + (frameTime * 1000).ToString("0.0") + " ms");
+    }
+
     public static void Crosshair(float w, float h) { GUI.Label(new Rect(w/2-3,h/2-10,18,20), "+"); }
     public static void Prompt(float w, float h, string text) { if (text.Length > 0) GUI.Box(new Rect(w/2-255,h-72,510,52), text); }
     public static void Message(float w, float h, string text) { GUI.Box(new Rect(w/2-315,h-132,630,50), text); }

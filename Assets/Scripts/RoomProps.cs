@@ -23,7 +23,11 @@ public static class RoomProps
         renderer.sharedMaterial = baseMaterial;
         renderer.material.color = color;
         if (color == Brass) obj.name = BrassPart;
-        if (!solid) Object.Destroy(obj.GetComponent<Collider>());
+        if (!solid) {
+            // Small trim and decor: no collider, and no shadow, which saves a draw per light.
+            Object.Destroy(obj.GetComponent<Collider>());
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
         return obj;
     }
     public static GameObject Box(string name, Vector3 position, Vector3 size, Color color)
