@@ -46,9 +46,8 @@ public static partial class RoomProps
     public static GameObject SchoolBell(Vector3 p)
     {
         var root = Root("School bell", p);
-        Part(root, PrimitiveType.Sphere, new Vector3(0,.09f,0), new Vector3(.2f,.18f,.2f), Brass);
-        Part(root, PrimitiveType.Cylinder, new Vector3(0,.01f,0), new Vector3(.21f,.01f,.21f), Brass);
-        Part(root, PrimitiveType.Cylinder, new Vector3(0,.26f,0), new Vector3(.04f,.08f,.04f), Wood);
+        Turned(root, "Bell", PropMesh.BellProfile(.11f, .2f), Vector3.zero, Brass, default, true, 28);
+        Turned(root, "Handle", new[] { new Vector2(0,0), new Vector2(.02f,0), new Vector2(.016f,.03f), new Vector2(.022f,.1f), new Vector2(.028f,.13f), new Vector2(.02f,.155f), new Vector2(0,.16f) }, new Vector3(0,.19f,0), Wood, default, true, 14);
         return root.gameObject;
     }
 
@@ -124,8 +123,8 @@ public static partial class RoomProps
         for (int i = 0; i < 5; i++) {
             var at = Quaternion.Euler(0, i * 72, 0) * new Vector3(.12f,0,0);
             Part(root, PrimitiveType.Cylinder, at + new Vector3(0,.18f,0), new Vector3(.03f,.01f,.03f), Brass, default, false);
-            Part(root, PrimitiveType.Cylinder, at + new Vector3(0,.22f,0), new Vector3(.015f,.035f,.015f), Wax, default, false);
-            Part(root, PrimitiveType.Sphere, at + new Vector3(0,.27f,0), new Vector3(.015f,.025f,.015f), Ember, default, false);
+            Turned(root, "Candle", PropMesh.CandleProfile(.007f, .07f), at + new Vector3(0,.19f,0), Pink * 1.1f, default, false, 8);
+            Turned(root, "Flame", PropMesh.FlameProfile(.006f, .028f), at + new Vector3(0,.265f,0), Flame, default, false, 8);
         }
         return root.gameObject;
     }
@@ -147,7 +146,10 @@ public static partial class RoomProps
         var globe = Root("Globe", new Vector3(-2.4f,.57f,1.6f));
         Part(globe, PrimitiveType.Cylinder, new Vector3(0,.06f,0), new Vector3(.02f,.06f,.02f), DarkWood, default, false);
         Part(globe, PrimitiveType.Sphere, new Vector3(0,.2f,0), new Vector3(.18f,.18f,.18f), Water, default, false);
-        Part(Root("Apple", new Vector3(-1.2f,.6f,1.8f)), PrimitiveType.Sphere, Vector3.zero, new Vector3(.08f,.08f,.08f), Red, default, false);
+        Shape(globe, "Meridian", PropMesh.Torus(.1f, .006f, 24, 6), new Vector3(0,.2f,0), Silver, new Vector3(90,0,23), false);
+        var apple = Root("Apple", new Vector3(-1.2f,.61f,1.8f));
+        Part(apple, PrimitiveType.Sphere, Vector3.zero, new Vector3(.085f,.075f,.085f), Red, default, false);
+        Part(apple, PrimitiveType.Cylinder, new Vector3(0,.045f,0), new Vector3(.006f,.012f,.006f), DarkWood, new Vector3(0,0,12), false);
         // An alphabet strip along the front wall.
         Color[] strip = { Red, Hay, Water, Green, Pink };
         for (int i = 0; i < 16; i++)
@@ -182,8 +184,9 @@ public static partial class RoomProps
             Part(fence, PrimitiveType.Cube, new Vector3(.45f,.3f,0), new Vector3(.9f,.08f,.04f), Wood, default, false);
         }
         var can = Root("Milk can", new Vector3(2.2f,0,2.4f));
-        Part(can, PrimitiveType.Cylinder, new Vector3(0,.25f,0), new Vector3(.3f,.25f,.3f), Silver);
-        Part(can, PrimitiveType.Cylinder, new Vector3(0,.55f,0), new Vector3(.16f,.06f,.16f), Silver, default, false);
+        Turned(can, "Churn", PropMesh.VaseProfile(.16f, .6f), Vector3.zero, Silver, default, true, 24);
+        Part(can, PrimitiveType.Cylinder, new Vector3(0,.61f,0), new Vector3(.13f,.02f,.13f), Silver, default, false);
+        Shape(can, "Handle", PropMesh.Torus(.05f, .008f, 16, 6), new Vector3(0,.45f,.0f), Silver, new Vector3(0,0,90), false);
     }
 
     public static void LodgeDecor()
@@ -202,8 +205,13 @@ public static partial class RoomProps
         Part(window, PrimitiveType.Cube, new Vector3(0,-.28f,.032f), new Vector3(.9f,.14f,.01f), Snow, default, false);
         var tree = Root("Fir tree", new Vector3(-3.2f,0,2.2f));
         Part(tree, PrimitiveType.Cylinder, new Vector3(0,.15f,0), new Vector3(.1f,.15f,.1f), DarkWood, default, false);
-        for (int i = 0; i < 4; i++)
-            Part(tree, PrimitiveType.Cube, new Vector3(0,.45f+i*.35f,0), new Vector3(.9f-i*.2f,.35f,.9f-i*.2f), Fir, new Vector3(0,i*22,0));
+        // Four drooping tiers of branches and a little silver star on top.
+        for (int i = 0; i < 4; i++) {
+            float r = .5f - i * .1f, h = .55f - i * .06f;
+            Turned(tree, "Tier", new[] { new Vector2(0, 0), new Vector2(r * .7f, 0), new Vector2(r, -.04f), new Vector2(r * .92f, h * .2f), new Vector2(r * .35f, h * .8f), new Vector2(0, h) },
+                new Vector3(0, .3f + i * .33f, 0), Fir, new Vector3(0, i * 22, 0), i == 0, 14);
+        }
+        Shape(tree, "Tree star", PropMesh.Star(.07f, .03f, .015f), new Vector3(0, 1.62f, 0), Silver, default, false);
     }
 
     public static void GreenRoomDecor()
@@ -220,15 +228,16 @@ public static partial class RoomProps
         for (int i = 0; i < 8; i++)
             Part(null, PrimitiveType.Cube, new Vector3(-3.6f+i*1.03f,1.5f,-2.96f), new Vector3(.55f,3,.04f), Velvet * (i % 2 == 0 ? 1 : .8f), default, false);
         var bust = Root("Bust", new Vector3(-3.3f,0,-.3f));
-        Part(bust, PrimitiveType.Cube, new Vector3(0,.5f,0), new Vector3(.35f,1,.35f), Cream);
-        Part(bust, PrimitiveType.Sphere, new Vector3(0,1.15f,0), new Vector3(.22f,.28f,.24f), White, default, false);
+        Turned(bust, "Column", new[] { new Vector2(0,0), new Vector2(.2f,0), new Vector2(.2f,.06f), new Vector2(.16f,.1f), new Vector2(.13f,.14f), new Vector2(.13f,.86f), new Vector2(.16f,.9f), new Vector2(.2f,.94f), new Vector2(.2f,1f), new Vector2(0,1f) }, Vector3.zero, Cream, default, true, 24);
+        Turned(bust, "Shoulders", new[] { new Vector2(0,0), new Vector2(.09f,0), new Vector2(.15f,.05f), new Vector2(.14f,.1f), new Vector2(.06f,.14f), new Vector2(0,.15f) }, new Vector3(0,1f,0), White, default, false, 18);
+        Part(bust, PrimitiveType.Sphere, new Vector3(0,1.25f,0), new Vector3(.18f,.23f,.2f), White, default, false);
     }
 
     public static void FortDecor()
     {
         var cannon = Root("Cannon", new Vector3(3.2f,0,1.2f), -60);
         Part(cannon, PrimitiveType.Cube, new Vector3(0,.2f,0), new Vector3(.4f,.25f,.7f), Wood);
-        Part(cannon, PrimitiveType.Cylinder, new Vector3(0,.42f,.15f), new Vector3(.18f,.45f,.18f), Black, new Vector3(80,0,0));
+        Turned(cannon, "Barrel", new[] { new Vector2(0,-.42f), new Vector2(.08f,-.45f), new Vector2(.11f,-.4f), new Vector2(.1f,-.32f), new Vector2(.085f,.3f), new Vector2(.1f,.36f), new Vector2(.1f,.43f), new Vector2(.06f,.45f), new Vector2(0,.43f) }, new Vector3(0,.42f,.15f), Black, new Vector3(80,0,0), true, 22);
         foreach (float x in new[]{-.22f,.22f})
             Part(cannon, PrimitiveType.Cylinder, new Vector3(x,.17f,0), new Vector3(.34f,.03f,.34f), DarkWood, new Vector3(0,0,90), false);
         // A flag on the front wall: stripes and a blue corner.
@@ -236,7 +245,12 @@ public static partial class RoomProps
             Part(null, PrimitiveType.Cube, new Vector3(-1.2f,1.95f-i*.08f,-2.97f), new Vector3(1.2f,.08f,.01f), i % 2 == 0 ? Red : White, default, false);
         Part(null, PrimitiveType.Cube, new Vector3(-1.56f,1.83f,-2.96f), new Vector3(.48f,.32f,.01f), Navy, default, false);
         for (int i = 0; i < 3; i++)
-            Part(Root("Barrel", new Vector3(-3.2f+i*.55f,0,2.3f)), PrimitiveType.Cylinder, new Vector3(0,.35f,0), new Vector3(.45f,.35f,.45f), Wood);
+        {
+            var barrel = Root("Barrel", new Vector3(-3.2f+i*.55f,0,2.3f), i * 40);
+            Turned(barrel, "Staves", PropMesh.BarrelProfile(.23f, .7f), Vector3.zero, Wood, default, true, 22);
+            foreach (float y in new[] { .1f, .6f }) Shape(barrel, "Hoop", PropMesh.Torus(.21f, .012f, 28, 6), new Vector3(0,y,0), Black, default, false);
+            foreach (float y in new[] { .25f, .45f }) Shape(barrel, "Hoop", PropMesh.Torus(.228f, .01f, 28, 6), new Vector3(0,y,0), Black, default, false);
+        }
     }
 
     public static void AtticDecor()
@@ -260,7 +274,7 @@ public static partial class RoomProps
         for (int i = 0; i < 9; i++) {
             var at = new Vector3(-3.3f + (i * 37 % 70) / 10f, 0, -2.4f + (i * 53 % 50) / 10f);
             var balloon = Root("Balloon", at + new Vector3(0,2.3f + i % 3 * .15f,0));
-            Part(balloon, PrimitiveType.Sphere, Vector3.zero, new Vector3(.28f,.34f,.28f), colors[i % colors.Length], default, false);
+            Turned(balloon, "Balloon", PropMesh.BalloonProfile(.14f, .36f), new Vector3(0,-.2f,0), colors[i % colors.Length], default, false, 16);
             Part(balloon, PrimitiveType.Cube, new Vector3(0,-.45f,0), new Vector3(.006f,.6f,.006f), White, default, false);
             balloon.gameObject.AddComponent<Sway>().phase = i;
         }

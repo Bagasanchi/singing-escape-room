@@ -61,13 +61,22 @@ public sealed class PerfBenchmark : MonoBehaviour
                         if (Off("ssaocheap")) CheapSsao(feature);
                     }
         }
-        foreach (var cam in FindObjectsByType<Camera>(FindObjectsSortMode.None)) {
+        foreach (var cam in FindObjectsByType<Camera>()) {
             var extra = cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
             if (!extra) continue;
             if (Off("post")) extra.renderPostProcessing = false;
             if (Off("shadows")) extra.renderShadows = false;
         }
-        foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None)) {
+        var mats = new System.Collections.Generic.HashSet<Material>();
+        foreach (var r in FindObjectsByType<Renderer>()) foreach (var m in r.sharedMaterials) if (m) mats.Add(m);
+        foreach (var m in mats) {
+            if (Off("normal")) m.DisableKeyword("_NORMALMAP");
+            if (Off("tex")) m.SetTexture("_BaseMap", null);
+            if (Off("glow")) m.DisableKeyword("_EMISSION");
+            if (Off("aniso")) foreach (var id in m.GetTexturePropertyNameIDs()) { var t = m.GetTexture(id); if (t) t.anisoLevel = 0; }
+        }
+        if (Off("probe")) foreach (var p in FindObjectsByType<ReflectionProbe>()) p.enabled = false;
+        foreach (var light in FindObjectsByType<Light>()) {
             if (light.type == LightType.Directional && Off("sun")) light.enabled = false;
             if (light.type == LightType.Directional && Off("sunshadow")) light.shadows = LightShadows.None;
             if (Off("softshadow") && light.shadows == LightShadows.Soft) light.shadows = LightShadows.Hard;
@@ -128,6 +137,23 @@ public sealed class PerfBenchmark : MonoBehaviour
         yield return new WaitForSecondsRealtime(.3f);
         ScreenCapture.CaptureScreenshot(Path.Combine(outDir, "shot" + id.ToString("00") + "b.png"));
         yield return null;
+        // Close-ups of the table clue and the side-table clue, looking down a little.
+        var pitch = typeof(FirstPersonPlayer).GetField("cameraPitch", BindingFlags.NonPublic | BindingFlags.Instance);
+        var controller = player.GetComponent<CharacterController>();
+        foreach (var (spot, yawAt, down, tag) in new[] { (new Vector3(1.5f, 0, -.6f), -50f, 32f, "c"), (new Vector3(1.6f, 0, -1.1f), 135f, 30f, "d") }) {
+            if (controller) controller.enabled = false;
+            player.transform.position = new Vector3(spot.x, player.transform.position.y, spot.z);
+            if (controller) controller.enabled = true;
+            player.transform.rotation = Quaternion.Euler(0, yawAt, 0);
+            pitch?.SetValue(player, down);
+            yield return new WaitForSecondsRealtime(.4f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(outDir, "shot" + id.ToString("00") + tag + ".png"));
+            yield return null;
+        }
+        pitch?.SetValue(player, 0f);
+        if (controller) controller.enabled = false;
+        player.transform.position = new Vector3(0, player.transform.position.y, -.5f);
+        if (controller) controller.enabled = true;
         yaw = 0; spinning = true;
         yield return new WaitForSecondsRealtime(.5f);
 
@@ -156,12 +182,12 @@ public sealed class PerfBenchmark : MonoBehaviour
         float avg = 0; foreach (var t in times) avg += t; avg /= times.Count;
         float p95 = times[Mathf.Min(times.Count - 1, (int)(times.Count * .95f))], max = times[times.Count - 1];
         int materials = 0;
-        var renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        var renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude);
         var unique = new System.Collections.Generic.HashSet<Material>();
         foreach (var r in renderers) foreach (var m in r.sharedMaterials) if (m) unique.Add(m);
         materials = unique.Count;
-        int objects = FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length;
-        int lights = FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length;
+        int objects = FindObjectsByType<Transform>(FindObjectsInactive.Exclude).Length;
+        int lights = FindObjectsByType<Light>(FindObjectsInactive.Exclude).Length;
         csv.AppendLine(string.Join(",", Quote(label), times.Count, F(avg), F(p95), F(max), F(1000 / avg),
             F(timed > 0 ? cpuMain / timed : -1), F(timed > 0 ? cpuRender / timed : -1), F(timed > 0 ? gpu / timed : -1),
             Avg(batches), Avg(setPass), Avg(draws), Avg(tris), Avg(verts), Avg(casters), F(Avg(gc) / 1024f),
