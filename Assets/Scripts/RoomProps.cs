@@ -17,7 +17,8 @@ public static partial class RoomProps
 
     public static void Init(Material material)
     {
-        foreach (var old in palette.Values) if (old) Object.Destroy(old);
+        // In the editor (when baking) the materials become saved assets, so they must not be destroyed.
+        if (Application.isPlaying) foreach (var old in palette.Values) if (old) Object.Destroy(old);
         palette.Clear();
         baseMaterial = material;
     }
@@ -42,11 +43,14 @@ public static partial class RoomProps
         if (color == Brass) obj.name = BrassPart;
         if (!solid) {
             // Small trim and decor: no collider, and no shadow, which saves a draw per light.
-            Object.Destroy(obj.GetComponent<Collider>());
+            Kill(obj.GetComponent<Collider>());
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
         return obj;
     }
+    // Removes a component in play mode and while baking in the editor.
+    internal static void Kill(Object thing) { if (Application.isPlaying) Object.Destroy(thing); else Object.DestroyImmediate(thing); }
+
     public static GameObject Box(string name, Vector3 position, Vector3 size, Color color)
     {
         var obj = Part(null, PrimitiveType.Cube, position, size, color); obj.name = name; return obj;

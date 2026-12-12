@@ -11,7 +11,7 @@ public static class PerfBuild
         PlayerSettings.enableFrameTimingStats = true;
         try {
             string output = Environment.GetEnvironmentVariable("PERF_BUILD") ?? "Builds/Perf/Singing Escape Room.exe";
-            var report = BuildPipeline.BuildPlayer(new[] { "Assets/Scenes/EscapeRoom.unity" }, output,
+            var report = BuildPipeline.BuildPlayer(EditorBuildSettingsScene.GetActiveSceneList(EditorBuildSettings.scenes), output,
                 BuildTarget.StandaloneWindows64, BuildOptions.Development);
             if (report.summary.result != BuildResult.Succeeded) throw new Exception(report.summary.result.ToString());
         } finally {

@@ -35,6 +35,9 @@ public sealed class MusicRoom : MonoBehaviour
 
     void Start()
     {
+        // A baked room scene knows which room it is, so pressing Play in one of them starts that room.
+        var baked = FindAnyObjectByType<BakedRoom>();
+        if (baked) GameSession.Room = baked.roomIndex;
         roomIndex = Mathf.Clamp(GameSession.Room, 0, RoomCatalog.Rooms.Length - 1);
         room = RoomCatalog.Rooms[roomIndex];
         tune = SongData.Load(room.SongPath);
@@ -47,7 +50,7 @@ public sealed class MusicRoom : MonoBehaviour
         walker = GetComponent<FirstPersonPlayer>(); eye = walker.playerCamera.GetComponent<Camera>();
         speaker = gameObject.AddComponent<AudioSource>();
         sound = gameObject.AddComponent<RoomAudio>();
-        var layout = RoomBuilder.Build(room);
+        var layout = baked ? baked.Layout : RoomBuilder.Build(room);
         door = layout.Door;
         clues = new ClueSet(layout.Clues);
         ui = GameUI.Create(gameObject);
@@ -411,7 +414,7 @@ public sealed class MusicRoom : MonoBehaviour
     static void Reload()
     {
         Time.timeScale = 1; AudioListener.pause = false;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        RoomScenes.Load(GameSession.Room);
     }
     void ReleaseCursor() { walker.enabled = false; Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
     void LockCursor() { walker.enabled = true; Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }

@@ -99,12 +99,12 @@ public sealed class PerfBenchmark : MonoBehaviour
 
         for (int room = 0; room < Mathf.Min(roomCount, RoomCatalog.Rooms.Length); room++) {
             GameSession.Room = room; GameSession.ShowTitle = false;
-            yield return SceneManager.LoadSceneAsync(0);
+            yield return RoomScenes.LoadAsync(room);
             yield return Run(RoomCatalog.Rooms[room].Name, room, false);
         }
         // The singing screen, in the first room.
         GameSession.Room = 0; GameSession.ShowTitle = false;
-        yield return SceneManager.LoadSceneAsync(0);
+        yield return RoomScenes.LoadAsync(0);
         yield return Run("Singing overlay (" + RoomCatalog.Rooms[0].Name + ")", 99, true);
 
         File.WriteAllText(Path.Combine(outDir, "results.csv"), csv.ToString());

@@ -22,9 +22,11 @@ public sealed class ClueSet
         found = new bool[clues.Length];
         glow = new Material[clues.Length];
         for (int i = 0; i < clues.Length; i++) {
-            glow[i] = new Material(RoomProps.Paint(RoomProps.Brass)) { name = "Clue glow " + i };
-            foreach (var r in clues[i].GetComponentsInChildren<Renderer>())
-                if (r.name == RoomProps.BrassPart) r.sharedMaterial = glow[i];
+            foreach (var r in clues[i].GetComponentsInChildren<Renderer>()) {
+                if (r.name != RoomProps.BrassPart) continue;
+                if (!glow[i]) glow[i] = new Material(r.sharedMaterial) { name = "Clue glow " + i };
+                r.sharedMaterial = glow[i];
+            }
         }
     }
 
@@ -46,7 +48,7 @@ public sealed class ClueSet
     {
         for (int i = 0; i < clues.Length; i++) {
             float glow = found[i] ? .8f : i == Looked ? 1.35f : 1 + .12f * Mathf.Sin(time * 3 + i);
-            this.glow[i].color = RoomProps.Brass * glow;
+            if (this.glow[i]) this.glow[i].color = RoomProps.Brass * glow;
         }
     }
 }

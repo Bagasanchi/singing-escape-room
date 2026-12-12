@@ -50,5 +50,5 @@ public static class RoomBuilder
         return new Layout { Door = door, Clues = clues };
     }
 
-    static void Paint(GameObject obj, Color color) { obj.GetComponent<Renderer>().material.color = color; }
+    static void Paint(GameObject obj, Color color) { obj.GetComponent<Renderer>().sharedMaterial = RoomProps.Paint(color); }
 }
