@@ -121,10 +121,10 @@ public sealed class GameUI
             journalList.Add(label);
         }
     }
-    public void Countdown(string time, bool visible, bool urgent)
+    public void CountdownText(string time) => bigClock.text = time;
+    public void Countdown(bool visible, bool urgent)
     {
         Show(bigClock, visible);
-        bigClock.text = time;
         // Blink in the last 30 seconds.
         bigClock.EnableInClassList("urgent", urgent && Mathf.PingPong(Time.unscaledTime * 2, 1) > .5f);
     }

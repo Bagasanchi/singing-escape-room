@@ -5,7 +5,8 @@ public sealed class ClueSet
 {
     public const int MusicBox = 2;
     readonly GameObject[] clues;
-    readonly Renderer[][] brassParts;
+    // Each clue's brass parts share one material, so its glow is one colour change per frame.
+    readonly Material[] glow;
     readonly bool[] found;
     public int Count => clues.Length;
     public int Found { get; private set; }
@@ -19,9 +20,12 @@ public sealed class ClueSet
     {
         this.clues = clues;
         found = new bool[clues.Length];
-        brassParts = new Renderer[clues.Length][];
-        for (int i = 0; i < clues.Length; i++)
-            brassParts[i] = System.Array.FindAll(clues[i].GetComponentsInChildren<Renderer>(), r => r.name == RoomProps.BrassPart);
+        glow = new Material[clues.Length];
+        for (int i = 0; i < clues.Length; i++) {
+            glow[i] = new Material(RoomProps.Paint(RoomProps.Brass)) { name = "Clue glow " + i };
+            foreach (var r in clues[i].GetComponentsInChildren<Renderer>())
+                if (r.name == RoomProps.BrassPart) r.sharedMaterial = glow[i];
+        }
     }
 
     // Index of the clue a raycast hit, or -1.
@@ -42,7 +46,7 @@ public sealed class ClueSet
     {
         for (int i = 0; i < clues.Length; i++) {
             float glow = found[i] ? .8f : i == Looked ? 1.35f : 1 + .12f * Mathf.Sin(time * 3 + i);
-            foreach (var part in brassParts[i]) part.material.color = RoomProps.Brass * glow;
+            this.glow[i].color = RoomProps.Brass * glow;
         }
     }
 }

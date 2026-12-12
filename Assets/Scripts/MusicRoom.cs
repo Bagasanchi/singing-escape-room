@@ -42,6 +42,8 @@ public sealed class MusicRoom : MonoBehaviour
         difficulty = (Difficulty)Mathf.Clamp(PlayerPrefs.GetInt("difficulty", (int)Difficulty.Normal), 0, 2);
         AudioListener.volume = PlayerPrefs.GetFloat("volume", 1);
         Time.timeScale = 1;
+        // Only plain GUI calls are used in OnGUI, so skip Unity's extra layout pass (it ran the drawing twice a frame).
+        useGUILayout = false;
         walker = GetComponent<FirstPersonPlayer>(); eye = walker.playerCamera.GetComponent<Camera>();
         speaker = gameObject.AddComponent<AudioSource>();
         sound = gameObject.AddComponent<RoomAudio>();
@@ -187,14 +189,24 @@ public sealed class MusicRoom : MonoBehaviour
 
     string prompt = "";
 
+    // The HUD text only changes when a second ticks by or the goal changes, so it is rebuilt only then:
+    // building these strings every frame made garbage that the game had to stop and clean up now and then.
+    int hudKey = -1;
+
     void RefreshHud()
     {
         if (phase != Phase.Exploring) return;
-        string goal = open ? "Walk out through the singing door"
-            : guessed ? "Sing at the door   •   " + (full ? "Full song" : "Opening phrase")
-            : clues.AllFound ? "Name the song at the door" : "Find the three glowing brass clues";
-        ui.Status(room.Name, roomIndex + 1, RoomCatalog.Rooms.Length, clues.Flags, goal, clock.Text, !open, difficulty);
-        ui.Countdown(clock.Text, !open && clock.TimeLeft <= RunClock.WarningSeconds, clock.TimeLeft <= RunClock.TickSeconds);
+        int key = Mathf.CeilToInt(clock.TimeLeft) * 256 + clues.Found * 32 + (open ? 16 : 0) + (guessed ? 8 : 0) + (full ? 4 : 0) + (int)difficulty;
+        if (key != hudKey) {
+            hudKey = key;
+            string goal = open ? "Walk out through the singing door"
+                : guessed ? "Sing at the door   •   " + (full ? "Full song" : "Opening phrase")
+                : clues.AllFound ? "Name the song at the door" : "Find the three glowing brass clues";
+            string time = clock.Text;
+            ui.Status(room.Name, roomIndex + 1, RoomCatalog.Rooms.Length, clues.Flags, goal, time, !open, difficulty);
+            ui.CountdownText(time);
+        }
+        ui.Countdown(!open && clock.TimeLeft <= RunClock.WarningSeconds, clock.TimeLeft <= RunClock.TickSeconds);
         bool singing = song != null;
         ui.Crosshair(!singing && !ui.EntryOpen);
         ui.Prompt(singing || ui.EntryOpen ? "" : prompt);
@@ -243,6 +255,9 @@ public sealed class MusicRoom : MonoBehaviour
         if (index == tune.teaserClue && tune.teaserNotes > 0) StartCoroutine(Preview(Mathf.Min(tune.teaserNotes, tune.NoteCount)));
     }
 
+    string doorPrompt, doorPromptMic;
+    int doorPromptKey = -1;
+
     void UpdateDoor(Keyboard keys)
     {
         var door2D = new Vector2(RoomBuilder.DoorPosition.x, RoomBuilder.DoorPosition.z);
@@ -258,8 +273,14 @@ public sealed class MusicRoom : MonoBehaviour
             return;
         }
         if (open) full = true;
-        prompt = "E   Sing     P   Hear melody" + (open ? "" : "     Tab   " + (full ? "Full song" : "Opening phrase"))
-            + "\nM   Mic: " + MicListener.Label + "     Q   Difficulty: " + difficulty;
+        // Rebuilt only when one of its parts changes (it used to be rebuilt, and the mic list re-read, every frame).
+        int key = (open ? 1 : 0) + (full ? 2 : 0) + (int)difficulty * 4;
+        if (key != doorPromptKey || doorPromptMic != MicListener.Label) {
+            doorPromptKey = key; doorPromptMic = MicListener.Label;
+            doorPrompt = "E   Sing     P   Hear melody" + (open ? "" : "     Tab   " + (full ? "Full song" : "Opening phrase"))
+                + "\nM   Mic: " + doorPromptMic + "     Q   Difficulty: " + difficulty;
+        }
+        prompt = doorPrompt;
         if (!open && keys.tabKey.wasPressedThisFrame) full = !full;
         if (keys.mKey.wasPressedThisFrame) MicListener.ChooseNext();
         if (keys.qKey.wasPressedThisFrame) CycleDifficulty();

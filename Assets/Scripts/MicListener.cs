@@ -26,19 +26,25 @@ public sealed class MicListener
         var all = Microphone.devices; if (all.Length == 0) return;
         int i = (System.Array.IndexOf(all, Chosen) + 1) % all.Length;
         PlayerPrefs.SetString(SavedMic, all[i]);
+        label = null;
     }
+    // Asking Windows for the microphone list is slow, so the label is worked out once and kept
+    // until the player picks another microphone or starts recording.
+    static string label;
     public static string Label
     {
         get {
-            if (!HasMicrophone) return "none found";
+            if (label != null) return label;
+            if (!HasMicrophone) return label = "none found";
             string name = Chosen;
-            return (name.Length > 26 ? name.Substring(0, 25) + "…" : name) + (Microphone.devices.Length > 1 ? "" : " (only one)");
+            return label = (name.Length > 26 ? name.Substring(0, 25) + "…" : name) + (Microphone.devices.Length > 1 ? "" : " (only one)");
         }
     }
 
     // Returns an error to show the player, or null once recording has started.
     public string Start(float now)
     {
+        label = null;
         try {
             if (!HasMicrophone) return "No microphone found. Connect one and press E again.";
             device = Chosen; clip = Microphone.Start(device, true, 2, SampleRate);

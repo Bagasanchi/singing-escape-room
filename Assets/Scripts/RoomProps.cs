@@ -11,7 +11,25 @@ public static partial class RoomProps
     // Brass parts carry this name so the room can make clue objects glow.
     public const string BrassPart = "Brass";
 
-    public static void Init(Material material) { baseMaterial = material; }
+    // One material per colour, shared by every part painted that colour. Giving each part its own copy
+    // made over a hundred materials per room for the graphics card to switch between.
+    static readonly System.Collections.Generic.Dictionary<Color, Material> palette = new System.Collections.Generic.Dictionary<Color, Material>();
+
+    public static void Init(Material material)
+    {
+        foreach (var old in palette.Values) if (old) Object.Destroy(old);
+        palette.Clear();
+        baseMaterial = material;
+    }
+
+    public static Material Paint(Color color)
+    {
+        if (!palette.TryGetValue(color, out var material) || !material) {
+            material = new Material(baseMaterial) { color = color, name = "Paint " + ColorUtility.ToHtmlStringRGB(color) };
+            palette[color] = material;
+        }
+        return material;
+    }
 
     public static GameObject Part(Transform parent, PrimitiveType shape, Vector3 position, Vector3 size, Color color,
         Vector3 euler = default, bool solid = true)
@@ -20,8 +38,7 @@ public static partial class RoomProps
         obj.transform.SetParent(parent, false);
         obj.transform.localPosition = position; obj.transform.localEulerAngles = euler; obj.transform.localScale = size;
         var renderer = obj.GetComponent<Renderer>();
-        renderer.sharedMaterial = baseMaterial;
-        renderer.material.color = color;
+        renderer.sharedMaterial = Paint(color);
         if (color == Brass) obj.name = BrassPart;
         if (!solid) {
             // Small trim and decor: no collider, and no shadow, which saves a draw per light.
