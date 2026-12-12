@@ -30,6 +30,11 @@ public static class RoomBuilder
         RoomProps.Box("Threshold", new Vector3(1.1f,-.1f,4.4f), new Vector3(2.5f,.2f,3), teal);
         RoomProps.Box("Ceiling", new Vector3(0,3.1f,0), new Vector3(8.4f,.2f,6.4f), teal);
 
+        // The ceiling blocks the scene's sun completely, so it lit nothing indoors but still drew a shadow map
+        // of every prop each frame. Switching it off leaves the picture identical and saves that work.
+        var sun = GameObject.Find("Directional Light");
+        if (sun) sun.SetActive(false);
+
         var lamp = new GameObject("Reading light").AddComponent<Light>();
         lamp.type = LightType.Point; lamp.transform.position = new Vector3(0,2.7f,0);
         lamp.range = 10; lamp.intensity = room.LightIntensity; lamp.color = room.Light;
