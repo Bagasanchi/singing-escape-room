@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Props for rooms 3 to 10. Every clue object has brass parts (which glow); decor never uses brass.
+// Props for rooms 3 to 11. Every clue object has brass parts (which glow); decor never uses brass.
 public static partial class RoomProps
 {
     internal static readonly Color Stone = new Color(.55f,.53f,.50f), Green = new Color(.20f,.42f,.24f), Chalk = new Color(.14f,.22f,.17f),
@@ -126,6 +126,25 @@ public static partial class RoomProps
             Turned(root, "Candle", PropMesh.CandleProfile(.007f, .07f), at + new Vector3(0,.19f,0), Pink * 1.1f, default, false, 8);
             Turned(root, "Flame", PropMesh.FlameProfile(.006f, .028f), at + new Vector3(0,.265f,0), Flame, default, false, 8);
         }
+        return root.gameObject;
+    }
+
+    // Room 11: an acoustic guitar with a brass capo and brass tuning pegs, lying flat on the desk.
+    public static GameObject StudioGuitar(Vector3 p)
+    {
+        var root = Root("Acoustic guitar", p, 25);
+        Part(root, PrimitiveType.Sphere, new Vector3(-.2f,.045f,0), new Vector3(.34f,.08f,.3f), Wood);
+        Part(root, PrimitiveType.Sphere, new Vector3(-.02f,.045f,0), new Vector3(.26f,.075f,.23f), Wood);
+        Part(root, PrimitiveType.Cylinder, new Vector3(-.06f,.086f,0), new Vector3(.075f,.002f,.075f), Black, default, false);
+        Part(root, PrimitiveType.Cube, new Vector3(-.25f,.088f,0), new Vector3(.03f,.012f,.1f), DarkWood, default, false);
+        Part(root, PrimitiveType.Cube, new Vector3(.22f,.07f,0), new Vector3(.32f,.025f,.045f), DarkWood);
+        Part(root, PrimitiveType.Cube, new Vector3(.43f,.07f,0), new Vector3(.1f,.022f,.065f), DarkWood);
+        for (int i = 0; i < 3; i++)
+            foreach (float z in new[]{-.042f,.042f})
+                Part(root, PrimitiveType.Cylinder, new Vector3(.4f+i*.03f,.07f,z), new Vector3(.014f,.01f,.014f), Brass, new Vector3(90,0,0), false);
+        Part(root, PrimitiveType.Cube, new Vector3(.12f,.085f,0), new Vector3(.022f,.045f,.065f), Brass);
+        for (int i = 0; i < 6; i++)
+            Part(root, PrimitiveType.Cube, new Vector3(.065f,.092f,-.02f+i*.008f), new Vector3(.63f,.002f,.002f), Silver, default, false);
         return root.gameObject;
     }
 
@@ -286,5 +305,33 @@ public static partial class RoomProps
             Part(gift, PrimitiveType.Cube, new Vector3(0,.18f,0), new Vector3(.36f,.36f,.36f), colors[(i+2) % colors.Length]);
             Part(gift, PrimitiveType.Cube, new Vector3(0,.18f,0), new Vector3(.38f,.37f,.06f), White, default, false);
         }
+    }
+
+    // Room 11: a bedroom studio late at night. A bed, an amp, fairy lights and one bright star in the window.
+    public static void StudioDecor()
+    {
+        var bed = Root("Bed", new Vector3(-3.1f,0,1.55f));
+        Part(bed, PrimitiveType.Cube, new Vector3(0,.12f,0), new Vector3(1.05f,.24f,1.95f), DarkWood);
+        Part(bed, PrimitiveType.Cube, new Vector3(0,.33f,0), new Vector3(1f,.2f,1.9f), White);
+        Part(bed, PrimitiveType.Cube, new Vector3(0,.45f,-.3f), new Vector3(1.04f,.05f,1.2f), Navy, default, false);
+        Part(bed, PrimitiveType.Cube, new Vector3(0,.48f,.68f), new Vector3(.7f,.1f,.34f), Cream, default, false);
+        var amp = Root("Amp", new Vector3(3.4f,0,1.3f), -70);
+        Part(amp, PrimitiveType.Cube, new Vector3(0,.22f,0), new Vector3(.5f,.44f,.28f), Black);
+        Part(amp, PrimitiveType.Cube, new Vector3(0,.19f,-.145f), new Vector3(.42f,.3f,.01f), Ink, default, false);
+        Part(amp, PrimitiveType.Cube, new Vector3(0,.4f,-.145f), new Vector3(.42f,.05f,.012f), Silver, default, false);
+        // Fairy lights hanging in a slack curve along the front wall.
+        for (int i = 0; i < 14; i++) {
+            float x = -3.6f + i * .55f, sag = Mathf.Abs(Mathf.Sin(i * .9f)) * .12f;
+            Part(null, PrimitiveType.Sphere, new Vector3(x,2.62f-sag,-2.95f), new Vector3(.05f,.05f,.05f), WarmGlass, default, false);
+        }
+        // A window onto the night sky, with the morning star low in it.
+        var window = Root("Night window", new Vector3(1.6f,1.8f,-2.97f));
+        Part(window, PrimitiveType.Cube, Vector3.zero, new Vector3(1f,.8f,.04f), Wood, default, false);
+        Part(window, PrimitiveType.Cube, new Vector3(0,0,.025f), new Vector3(.88f,.68f,.02f), Navy * .5f, default, false);
+        Part(window, PrimitiveType.Cube, new Vector3(0,0,.04f), new Vector3(.03f,.68f,.02f), Wood, default, false);
+        Shape(window, "Morning star", PropMesh.Star(.04f, .016f, .008f), new Vector3(.22f,-.12f,.05f), WarmGlass, default, false);
+        // Two posters beside the bed.
+        Part(null, PrimitiveType.Cube, new Vector3(-3.97f,1.6f,1.2f), new Vector3(.02f,.6f,.42f), Velvet, default, false);
+        Part(null, PrimitiveType.Cube, new Vector3(-3.97f,1.55f,2.0f), new Vector3(.02f,.5f,.36f), Water, default, false);
     }
 }

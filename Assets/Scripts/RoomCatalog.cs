@@ -56,6 +56,10 @@ public static class RoomCatalog
             Walls = new Color(.45f,.30f,.50f), Floor = new Color(.40f,.30f,.24f), Light = new Color(1,.9f,.85f),
             TableClue = P.Cake, WallClue = p => P.Board("Invitation", p, P.Pink, P.Velvet),
             SideClue = p => P.Chest("Present", p, P.Navy, new Vector3(.36f,.3f,.36f)), Decor = P.PartyDecor },
+        new Room { Name = "The Night Studio", SongPath = "Songs/FU", Tagline = "A bedroom studio at three in the morning.",
+            Walls = new Color(.14f,.14f,.26f), Floor = new Color(.28f,.22f,.18f), Light = new Color(.82f,.8f,1), LightIntensity = 3.5f,
+            TableClue = P.StudioGuitar, WallClue = p => P.Board("Chord chart", p, P.Cream, P.Ink),
+            SideClue = p => P.Chest("Cassette case", p, P.Black, new Vector3(.36f,.12f,.24f)), Decor = P.StudioDecor },
     };
 }
 

@@ -57,6 +57,26 @@ public static class MusicRoomBuild
             silent.Advance(100);
             if(silent.Count!=silent.Target || silent.Hits!=0) throw new Exception("Silent performance did not finish");
         }
+        // "f u" is a two-letter answer: it must be the whole guess, so longer words that contain it don't count.
+        var fu=SongData.Load("Songs/FU");
+        foreach(string g in new[]{"f u","F U!","fu","f you","f u by mxrningstar"}) if(!fu.IsCorrectGuess(g)) throw new Exception("Rejected correct guess: "+g);
+        foreach(string g in new[]{"","beautiful","full moon","funny song","Ode to Joyful"}) if(fu.IsCorrectGuess(g)) throw new Exception("Accepted wrong guess: "+g);
+        if(!fu.IsNearMiss("mxrningstar")) throw new Exception("f u near miss not recognised");
+        // Every room's whole song can be sung note for note at its own tempo.
+        foreach(var room in RoomCatalog.Rooms) {
+            var song=Resources.Load<SongData>(room.SongPath);
+            var run=new SingingLock(song,true);
+            float at2=run.LeadIn;
+            for(int n=0;n<run.Target;n++) {
+                float hz=196*Mathf.Pow(2,song.notes[n]/12f);
+                float[] wave=new float[1024];
+                for(int i=0;i<wave.Length;i++) wave[i]=.3f*Mathf.Sin(i*2*Mathf.PI*hz/22050);
+                float input=SingingLock.Detect(wave,22050);
+                for(int j=1;j<=10;j++) run.Hear(input,at2+j*.022f);
+                at2+=song.Seconds(n); run.Advance(at2+.001f);
+            }
+            if(run.Hits!=run.Target) throw new Exception(room.Name+": a perfect singer scored "+run.Hits+" of "+run.Target);
+        }
         string output=Environment.GetEnvironmentVariable("MUSIC_ROOM_BUILD") ?? "Builds/Windows/Singing Escape Room.exe";
         var report=BuildPipeline.BuildPlayer(EditorBuildSettingsScene.GetActiveSceneList(EditorBuildSettings.scenes),output,BuildTarget.StandaloneWindows64,BuildOptions.None);
         if(report.summary.result!=BuildResult.Succeeded) throw new Exception(report.summary.result.ToString());

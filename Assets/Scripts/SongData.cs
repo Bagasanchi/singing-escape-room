@@ -7,7 +7,7 @@ public sealed class SongData : ScriptableObject
 {
     public string title = "New song";
 
-    [Tooltip("A guess is right if it contains any of these. Case, spaces and punctuation are ignored.")]
+    [Tooltip("A guess is right if it contains any of these (an answer of one or two letters must be the whole guess). Case, spaces and punctuation are ignored.")]
     public string[] acceptedAnswers = new string[0];
     [Tooltip("Wrong answers that deserve a nudge, such as songs with the same tune.")]
     public string[] nearMissAnswers = new string[0];
@@ -75,7 +75,8 @@ public sealed class SongData : ScriptableObject
         if (text.Length == 0 || answers == null) return false;
         foreach (string answer in answers) {
             string key = Letters(answer);
-            if (key.Length > 0 && text.Contains(key)) return true;
+            // A very short answer such as "f u" must be the whole guess, or words like "beautiful" would match it.
+            if (key.Length > 0 && (key.Length <= 2 ? text == key : text.Contains(key))) return true;
         }
         return false;
     }
